@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const disciplines = [
+  {
+    name: "Tennis",
+    note: "Il rituale settimanale. Concentrazione e ritmo.",
+  },
+  {
+    name: "Motocross",
+    note: "Linea, terreno, equilibrio. Il contrario di una scrivania.",
+  },
+  {
+    name: "Calisthenics",
+    note: "Forza relativa, controllo, pazienza. Allenamento minimale.",
+  },
+];
+---
+
+<BaseLayout
+  title="Movimento — Giorgio Raccone"
+  description="Tennis, motocross, calisthenics. Pratica fisica come contrappeso."
+>
+  <PageHeader
+    number="03"
+    title="Movimento"
+    subtitle="Tre discipline che tengono insieme la giornata. Il software è una pratica sedentaria — questo non lo è."
+  />
+
+  <section class="px-6 md:px-16 pb-24">
+    <ul class="max-w-4xl">
+      {
+        disciplines.map((d, i) => (
+          <li class="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-4 md:gap-12 py-10 border-t border-border last:border-b">
+            <div class="font-mono text-xs text-muted tracking-wider pt-1">
+              {String(i + 1).padStart(2, "0")}
+            </div>
+            <div>
+              <h2 class="font-display text-2xl md:text-3xl font-light tracking-[-0.01em]">
+                {d.name}
+              </h2>
+              <p class="mt-3 font-sans text-[15px] leading-relaxed text-muted max-w-xl">
+                {d.note}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-16 max-w-xl font-sans text-sm text-muted/80 leading-relaxed">
+      In costruzione. Qui finiranno foto, appunti di allenamento e qualche
+      pensiero sull'idea di disciplina.
+    </p>
+  </section>
+</BaseLayout>

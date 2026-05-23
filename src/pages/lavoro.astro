@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const experiences = [
+  {
+    period: "2023 — oggi",
+    company: "Lexdo.it",
+    role: "Frontend Engineer",
+    location: "Milano",
+    notes: [
+      "Migrazione dell'intera piattaforma a Next.js.",
+      "Responsabile tecnico della nuova libreria di componenti frontend, costruita su Tailwind e shadcn/ui durante il rebranding del prodotto.",
+      "Pubblicazione e gestione dell'app aziendale su App Store e Google Play — pacchetti, certificati, revisioni.",
+    ],
+    stack: ["React", "Next.js", "TypeScript", "Tailwind", "shadcn/ui"],
+  },
+  {
+    period: "2022 — 2023",
+    company: "Tecma Solutions",
+    role: "Software Developer",
+    location: "Milano",
+    notes: [
+      "Progettazione e sviluppo della libreria UI alla base del design system aziendale, in collaborazione stretta col team UX/UI.",
+      "Test unitari e di integrazione con Jest e React Testing Library, in ciclo Agile Scrum.",
+    ],
+    stack: ["React", "TypeScript", "Jest", "Storybook"],
+  },
+  {
+    period: "2021 — 2022",
+    company: "Fincons Group",
+    role: "Software Engineer · Analyst",
+    location: "Milano",
+    notes: [
+      "Team Front-End per RCS MediaGroup (Corriere della Sera, Gazzetta dello Sport).",
+      "Supporto attivo alle redazioni: impaginazione, componenti grafici, banner, integrazioni social.",
+      "CI/CD con GitLab e Jenkins.",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Node.js"],
+  },
+  {
+    period: "2019 — 2020",
+    company: "Accenture Technology",
+    role: "RPA Developer",
+    location: "Milano",
+    notes: [
+      "Sviluppo di processi robotici di automazione per cliente finance/banking.",
+      "Process Design Document, integrazione, supporto al prodotto.",
+    ],
+    stack: ["BluePrism", "SQL Server", "C#"],
+  },
+];
+---
+
+<BaseLayout
+  title="Lavoro — Giorgio Raccone"
+  description="Esperienze, ruoli, design systems."
+>
+  <PageHeader
+    number="01"
+    title="Lavoro"
+    subtitle="Quattro tappe, in ordine inverso. Frontend, design system, qualche detour tecnico."
+  />
+
+  <section class="px-6 md:px-16 pb-24">
+    <ol class="max-w-4xl">
+      {
+        experiences.map((exp) => (
+          <li class="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-4 md:gap-12 py-10 border-t border-border">
+            <div class="font-mono text-xs text-muted tracking-wider pt-1">
+              {exp.period}
+            </div>
+            <div>
+              <h2 class="font-display text-2xl md:text-3xl font-light tracking-[-0.01em]">
+                {exp.company}
+              </h2>
+              <p class="mt-1 font-sans text-sm text-muted">
+                {exp.role} · {exp.location}
+              </p>
+              <ul class="mt-6 space-y-3 max-w-2xl">
+                {exp.notes.map((note) => (
+                  <li class="font-sans text-[15px] leading-relaxed text-text/90">
+                    {note}
+                  </li>
+                ))}
+              </ul>
+              <ul class="mt-6 flex flex-wrap gap-x-4 gap-y-2">
+                {exp.stack.map((s) => (
+                  <li class="font-mono text-[11px] text-muted tracking-wider uppercase">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</BaseLayout>
