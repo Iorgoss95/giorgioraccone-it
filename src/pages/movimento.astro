@@ -31,28 +31,29 @@ const disciplines = [
   <PageHeader
     number="02"
     title="Movimento"
-    subtitle="Tre discipline che tengono insieme la giornata. Il software è una pratica sedentaria, questo non lo è. Anche il movimento è ingegneria del segno."
+    subtitle="Tre discipline che tengono insieme la giornata. Il software è una pratica sedentaria, questo non lo è."
   />
 
-  <section class="px-6 md:px-16 pb-16">
+  <section class="px-6 md:px-16 pb-20 md:pb-28">
     <ul>
       {
         disciplines.map((d, i) => (
-          <li class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-6 py-12 md:py-16 border-t border-rule last:border-b">
-            <div class="col-span-2 md:col-span-1 numerals font-display text-3xl md:text-5xl font-medium text-mark leading-none">
-              {String(i + 1).padStart(2, "0")}
-            </div>
-            <div class="col-span-10 md:col-span-3 lg:col-span-3">
-              <div class="text-sm text-accent">{d.frequency}</div>
+          <li class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-6 py-14 md:py-20 border-t border-rule last:border-b">
+            <div class="col-span-12 md:col-span-3 lg:col-span-3">
+              <div class="numerals text-sm text-muted flex items-center gap-3">
+                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span class="h-px flex-1 bg-rule md:max-w-[2.5rem]"></span>
+              </div>
+              <div class="mt-3 text-sm text-accent">{d.frequency}</div>
               <div class="mt-1 text-sm text-muted max-w-[28ch]">
                 {d.detail}
               </div>
             </div>
-            <div class="col-span-12 md:col-span-8">
+            <div class="col-span-12 md:col-span-9">
               <h2 class="font-display text-3xl md:text-5xl font-light tracking-[-0.02em] leading-[0.95]">
                 {d.name}
               </h2>
-              <p class="mt-5 max-w-[52ch] text-[15px] leading-relaxed text-text/90">
+              <p class="mt-6 max-w-[58ch] text-[15px] md:text-base leading-relaxed text-text/90">
                 {d.note}
               </p>
             </div>

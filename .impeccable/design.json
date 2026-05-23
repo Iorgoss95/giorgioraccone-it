@@ -123,16 +123,16 @@
       "kind": "card",
       "refersTo": "list-row",
       "description": "Riga di lista a 12-col: numero progressivo grande in ruggine, metadati, contenuto. È la forma ricorrente di /lavoro e /movimento.",
-      "html": "<li class=\"ds-list-row\"><div class=\"ds-list-row__num\">01</div><div class=\"ds-list-row__meta\"><div>2023 — oggi</div><div class=\"ds-list-row__meta-sub\">Milano</div></div><div class=\"ds-list-row__body\"><h2 class=\"ds-list-row__title\">Lexdo.it</h2><p class=\"ds-list-row__role\">Frontend Engineer</p><p class=\"ds-list-row__text\">Migrazione della piattaforma a Next.js, libreria UI condivisa.</p></div></li>",
-      "css": ".ds-list-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem 2.5rem; padding: 4rem 0; border-top: 1px solid rgba(236, 230, 220, 0.18); list-style: none; font-family: var(--font-sans, system-ui), sans-serif; color: #ece6dc; } .ds-list-row__num { grid-column: span 1; font-family: var(--font-display, system-ui), sans-serif; font-size: 3rem; font-weight: 500; color: #c5421f; line-height: 1; font-feature-settings: 'tnum' 1, 'lnum' 1; } .ds-list-row__meta { grid-column: span 3; font-size: 0.875rem; color: #8a8276; } .ds-list-row__meta-sub { margin-top: 0.25rem; } .ds-list-row__body { grid-column: span 8; } .ds-list-row__title { font-family: var(--font-display, system-ui), sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 300; letter-spacing: -0.02em; line-height: 0.95; margin: 0; } .ds-list-row__role { margin: 0.5rem 0 0; color: #d4a574; font-size: 1rem; } .ds-list-row__text { margin: 1.75rem 0 0; max-width: 62ch; line-height: 1.65; color: rgba(236, 230, 220, 0.9); }"
+      "html": "<li class=\"ds-list-row\"><div class=\"ds-list-row__meta\"><div class=\"ds-list-row__num\"><span>01</span><span class=\"ds-list-row__num-rule\" aria-hidden=\"true\"></span></div><div class=\"ds-list-row__period\">2023 — oggi</div><div class=\"ds-list-row__sub\">Milano</div></div><div class=\"ds-list-row__body\"><h2 class=\"ds-list-row__title\">Lexdo.it</h2><p class=\"ds-list-row__role\">Frontend Engineer</p><p class=\"ds-list-row__text\">Migrazione della piattaforma a Next.js, libreria UI condivisa.</p></div></li>",
+      "css": ".ds-list-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem 2.5rem; padding: 5rem 0; border-top: 1px solid rgba(236, 230, 220, 0.18); list-style: none; font-family: var(--font-sans, system-ui), sans-serif; color: #ece6dc; } .ds-list-row__meta { grid-column: span 3; font-size: 0.875rem; color: #8a8276; } .ds-list-row__num { display: flex; align-items: center; gap: 0.75rem; color: #8a8276; font-feature-settings: 'tnum' 1, 'lnum' 1; } .ds-list-row__num-rule { display: inline-block; height: 1px; flex: 1; max-width: 2.5rem; background: rgba(236, 230, 220, 0.18); } .ds-list-row__period { margin-top: 0.75rem; color: #ece6dc; font-feature-settings: 'tnum' 1, 'lnum' 1; } .ds-list-row__sub { margin-top: 0.25rem; color: #8a8276; } .ds-list-row__body { grid-column: span 9; } .ds-list-row__title { font-family: var(--font-display, system-ui), sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 300; letter-spacing: -0.02em; line-height: 0.95; margin: 0; } .ds-list-row__role { margin: 0.75rem 0 0; color: #d4a574; font-size: 1rem; } .ds-list-row__text { margin: 2rem 0 0; max-width: 62ch; line-height: 1.65; color: rgba(236, 230, 220, 0.9); }"
     },
     {
       "name": "Page Header (Stanza)",
       "kind": "custom",
       "refersTo": "list-row",
-      "description": "Header pagina interna: numero stanza enorme in ruggine come segno dominante, accanto al titolo H1.",
-      "html": "<header class=\"ds-page-header\"><a class=\"ds-page-header__back\" href=\"#\">← indice</a><div class=\"ds-page-header__row\"><div class=\"ds-page-header__num\" aria-hidden=\"true\">01</div><div class=\"ds-page-header__title-wrap\"><h1 class=\"ds-page-header__title\">Lavoro</h1><p class=\"ds-page-header__subtitle\">Cinque anni in ordine inverso.</p></div></div></header>",
-      "css": ".ds-page-header { padding: 2.5rem 4rem 5rem; color: #ece6dc; font-family: var(--font-sans, system-ui), sans-serif; } .ds-page-header__back { font-size: 0.875rem; color: #8a8276; text-decoration: none; transition: color 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-page-header__back:hover { color: #d4a574; } .ds-page-header__row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem 2.5rem; align-items: end; margin-top: 6rem; } .ds-page-header__num { grid-column: span 2; font-family: var(--font-display, system-ui), sans-serif; font-size: clamp(5rem, 16vw, 11rem); font-weight: 500; color: #c5421f; line-height: 1; letter-spacing: -0.04em; font-feature-settings: 'tnum' 1, 'lnum' 1; } .ds-page-header__title-wrap { grid-column: span 10; } .ds-page-header__title { font-family: var(--font-display, system-ui), sans-serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 0; } .ds-page-header__subtitle { margin: 2rem 0 0; max-width: 58ch; color: #8a8276; font-size: 1.125rem; line-height: 1.65; }"
+      "description": "Header pagina interna: link indice e marca stanza in alto, titolo H1 grande con punto-ruggine come unico segno.",
+      "html": "<header class=\"ds-page-header\"><div class=\"ds-page-header__top\"><a class=\"ds-page-header__back\" href=\"#\">← indice</a><span class=\"ds-page-header__stanza\">Stanza 01 <span>/ 02</span></span></div><div class=\"ds-page-header__title-wrap\"><h1 class=\"ds-page-header__title\">Lavoro<span class=\"ds-page-header__mark\">.</span></h1><p class=\"ds-page-header__subtitle\">Cinque anni in ordine inverso.</p></div></header>",
+      "css": ".ds-page-header { padding: 3.5rem 4rem 6rem; color: #ece6dc; font-family: var(--font-sans, system-ui), sans-serif; } .ds-page-header__top { display: flex; align-items: center; justify-content: space-between; } .ds-page-header__back { font-size: 0.875rem; color: #8a8276; text-decoration: none; transition: color 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-page-header__back:hover { color: #d4a574; } .ds-page-header__stanza { font-size: 0.875rem; color: #8a8276; font-feature-settings: 'tnum' 1, 'lnum' 1; } .ds-page-header__stanza span { opacity: 0.6; } .ds-page-header__title-wrap { margin-top: 8rem; max-width: 28ch; } .ds-page-header__title { font-family: var(--font-display, system-ui), sans-serif; font-size: clamp(3rem, 9vw, 7.5rem); font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 0; } .ds-page-header__mark { color: #c5421f; } .ds-page-header__subtitle { margin: 2.5rem 0 0; max-width: 58ch; color: rgba(236, 230, 220, 0.85); font-size: 1.125rem; line-height: 1.65; }"
     }
   ],
   "narrative": {
@@ -149,7 +149,7 @@
     "rules": [
       {
         "name": "La Regola del Segno Unico",
-        "body": "Il colore ruggine (#c5421f) è un segno, non un accento. Compare al massimo tre volte per pagina: punto-titolo, numeri di lista, selezione. Mai per decorazione. Mai su pulsanti generici.",
+        "body": "Il colore ruggine (#c5421f) è un segno, non un accento. Compare al massimo due volte per pagina: punto-titolo, selezione. Mai sui numeri di lista, mai sui metadati, mai per decorazione.",
         "section": "colors"
       },
       {
@@ -191,7 +191,7 @@
     "donts": [
       "Don't usare ombre. Mai. Né box-shadow, né backdrop-filter, né glow.",
       "Don't usare gradienti. Né su sfondi, né su testi. Una tinta sola.",
-      "Don't usare il colore ruggine come accento decorativo. È un segno.",
+      "Don't usare il colore ruggine come accento decorativo o sui numeri di lista. È un segno: punto-titolo e selezione, basta.",
       "Don't scrivere label in MAIUSCOLO TRACKED-SPACED. È AI scaffolding, non voce.",
       "Don't usare italic come espediente espressivo (Fraunces-italic mode).",
       "Don't usare em-dash o doppio trattino. Solo virgole, due punti, parentesi.",

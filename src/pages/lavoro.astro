@@ -102,33 +102,34 @@ const tools = [
     subtitle="Cinque anni in ordine inverso. Frontend engineering tra design system, app mobile, redazioni online e automazione di processo."
   />
 
-  <section class="px-6 md:px-16 pb-16">
+  <section class="px-6 md:px-16 pb-20 md:pb-28">
     <ol>
       {
         experiences.map((exp, i) => (
-          <li class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-6 py-12 md:py-16 border-t border-rule last:border-b">
-            <div class="col-span-2 md:col-span-1 numerals font-display text-3xl md:text-5xl font-medium text-mark leading-none">
-              {String(i + 1).padStart(2, "0")}
-            </div>
-            <div class="col-span-10 md:col-span-3 lg:col-span-3">
-              <div class="numerals text-sm text-muted">{exp.period}</div>
+          <li class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-6 py-14 md:py-20 border-t border-rule last:border-b">
+            <div class="col-span-12 md:col-span-3 lg:col-span-3">
+              <div class="numerals text-sm text-muted flex items-center gap-3">
+                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span class="h-px flex-1 bg-rule md:max-w-[2.5rem]"></span>
+              </div>
+              <div class="mt-3 numerals text-sm text-text/90">{exp.period}</div>
               <div class="mt-1 text-sm text-muted">{exp.location}</div>
             </div>
-            <div class="col-span-12 md:col-span-8">
+            <div class="col-span-12 md:col-span-9">
               <h2 class="font-display text-3xl md:text-5xl font-light tracking-[-0.02em] leading-[0.95]">
                 {exp.company}
               </h2>
-              <p class="mt-2 text-base text-accent">
+              <p class="mt-3 text-base text-accent">
                 {exp.role}
               </p>
-              <ul class="mt-7 space-y-4 max-w-[62ch]">
+              <ul class="mt-8 space-y-4 max-w-[62ch]">
                 {exp.notes.map((note) => (
                   <li class="text-[15px] leading-relaxed text-text/90">
                     {note}
                   </li>
                 ))}
               </ul>
-              <ul class="mt-7 flex flex-wrap gap-x-2 gap-y-2">
+              <ul class="mt-8 flex flex-wrap gap-x-2 gap-y-2">
                 {exp.stack.map((s) => (
                   <li class="text-xs text-text/80 border border-rule px-2.5 py-1 rounded-sm">
                     {s}
@@ -142,17 +143,17 @@ const tools = [
     </ol>
 
     <div
-      class="mt-16 md:mt-24 grid grid-cols-12 gap-x-6 md:gap-x-10 pt-12 border-t border-rule"
+      class="mt-20 md:mt-32 grid grid-cols-12 gap-x-6 md:gap-x-10 pt-14 border-t border-rule"
     >
       <div class="col-span-12 md:col-span-4">
         <h2 class="font-display text-2xl md:text-3xl font-light tracking-[-0.015em]">
-          Strumenti<span class="text-mark">.</span>
+          Strumenti
         </h2>
         <p class="mt-3 max-w-[34ch] text-sm text-muted leading-relaxed">
           Cose che uso ogni giorno o quasi, fuori dallo stack principale.
         </p>
       </div>
-      <ul class="col-span-12 md:col-span-8 mt-4 md:mt-0 flex flex-wrap gap-x-2 gap-y-2">
+      <ul class="col-span-12 md:col-span-8 mt-6 md:mt-0 flex flex-wrap gap-x-2 gap-y-2">
         {tools.map((t) => (
           <li class="text-xs text-text/80 border border-rule px-2.5 py-1 rounded-sm">
             {t}

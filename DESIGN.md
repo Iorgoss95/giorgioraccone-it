@@ -125,10 +125,10 @@ nessun nero puro. Ogni neutro è leggermente virato verso il caldo dell'ambra.
 
 ### Secondary
 
-- **Ruggine** (`#c5421f`): non è un accento, è un *segno*. Compare in tre
-  contesti soltanto: (1) il punto fermo del titolo principale, (2) i
-  numeri di stanza nelle pagine interne, (3) la selezione del testo
-  (`::selection`). Mai più di un'occorrenza per fold.
+- **Ruggine** (`#c5421f`): non è un accento, è un *segno*. Compare in due
+  contesti soltanto: (1) il punto fermo dei titoli principali, (2) la
+  selezione del testo (`::selection`). Mai più di un'occorrenza visibile
+  per fold.
 
 ### Neutral
 
@@ -147,9 +147,11 @@ nessun nero puro. Ogni neutro è leggermente virato verso il caldo dell'ambra.
 ### Named Rules
 
 **La Regola del Segno Unico.** Il colore *ruggine* (`#c5421f`) è un segno,
-non un accento. Compare al massimo tre volte per pagina (titolo, numeri
-di lista, selezione). Mai per decorazione. Mai su pulsanti generici. Mai
-per dare vita a un blocco che non ne aveva di suo.
+non un accento. Compare al massimo due volte per pagina (punto-titolo,
+selezione). Mai sui numeri di lista, mai sui metadati, mai per
+decorazione, mai per dare vita a un blocco che non ne aveva di suo. Se
+si nota un secondo elemento ruggine sullo schermo oltre al punto-titolo,
+è un errore di composizione.
 
 **La Regola del Bruno.** Il fondo è bruno tinto, non nero. Se si trova
 `#000` o `#0a0a0a` nel codice, è un errore. Il fondo deve avere un'anima
@@ -243,27 +245,35 @@ dall'occhio del recruiter, non a urlare.
 La forma ricorrente del sito. Una riga di griglia a 12 colonne, separata
 dalla precedente da una riga divisoria sottile.
 
-- **Layout:** col 1–2 = numero progressivo grande in ruggine + Bricolage;
-  col 3–5 = metadati (data, luogo / frequenza, dettaglio); col 6–13 =
-  contenuto (titolo Headline + paragrafo body + stack tags).
-- **Padding:** `3rem 0` mobile, `4rem 0` desktop.
+- **Layout:** col 1–3 = "01" piccolo in muted + trattino sottile +
+  metadati (data, luogo / frequenza, dettaglio); col 4–12 = contenuto
+  (titolo Headline + ruolo in ambra + paragrafo body + stack tags).
+- **Numero progressivo:** `text-sm`, `numerals`, color `caolino`. È una
+  marca tipografica, non un segno grafico.
+- **Padding:** `3.5rem 0` mobile, `5rem 0` desktop.
 - **Separator:** `border-top` 1px `riga-divisoria`.
 
 ### Index nav (voci stanza in home)
 
-- **Layout:** griglia 12-col. Numero stanza (col 1) + nome stanza
-  (col 2–4 Bricolage 4rem light) + nota (col 5–10 body muted) + freccia
-  (col 11).
-- **Hover:** il numero passa da `caolino` a `ruggine`, il nome a
+- **Layout:** griglia 12-col. Numero stanza (col 1) piccolo in muted +
+  nome stanza (col 2–4 Bricolage 4rem–6rem light) + nota (col 5–10 body
+  muted) + freccia (col 11).
+- **Hover:** il numero passa da `caolino` a `avorio-caldo`, il nome a
   `ambra-tenue`, la freccia trasla `+2px` a destra. Transizione 500ms.
+  Nessun ruggine in hover (il ruggine è un segno, non un'interazione).
 
 ### Page header
 
-- Link "← indice" piccolo in alto a sinistra (testo muted, hover ambra).
-- Numero stanza enorme (`clamp(5rem, 16vw, 11rem)`) in ruggine, allineato
-  al titolo. È il *segno* dominante della pagina interna.
-- Titolo H1 Bricolage 300 in `clamp(3rem, 8vw, 6.5rem)`.
-- Subtitle: paragrafo body muted, larghezza max 58ch.
+- Top row: link "← indice" piccolo in alto a sinistra (testo muted,
+  hover ambra) + marca "Stanza NN / 02" piccola in alto a destra
+  (`numerals`, muted, `text-sm`).
+- Titolo H1 Bricolage 300 in `clamp(3rem, 9vw, 7.5rem)`, larghezza
+  contenuta a `max-w-[28ch]` per garantire respiro a destra. Punto
+  fermo ruggine come unico segno dominante.
+- Subtitle: paragrafo body in `text/85`, larghezza max 58ch, distanza
+  `mt-8 md:mt-10` dal titolo.
+- Niente numero stanza gigante: era un riflesso Pintori-vintage, non
+  compatibile con la chiarezza Apple della direzione attuale.
 
 ### Footer
 

@@ -3,42 +3,38 @@ interface Props {
   number: string;
   title: string;
   subtitle?: string;
+  total?: string;
 }
 
-const { number, title, subtitle } = Astro.props;
+const { number, title, subtitle, total = "02" } = Astro.props;
 ---
 
-<header class="px-6 md:px-16 pt-10 md:pt-12 pb-14 md:pb-20">
-  <a
-    href="/"
-    class="inline-flex items-center gap-2 text-sm text-muted hover:text-accent transition-colors duration-500"
-  >
-    <span aria-hidden="true" class="font-display">←</span>
-    <span>indice</span>
-  </a>
-
-  <div
-    class="mt-16 md:mt-24 grid grid-cols-12 gap-x-6 md:gap-x-10 items-end"
-  >
-    <div
-      class="col-span-12 md:col-span-3 lg:col-span-2 numerals font-display font-medium leading-none text-mark text-[clamp(5rem,16vw,11rem)] tracking-[-0.04em]"
-      aria-hidden="true"
+<header class="px-6 md:px-16 pt-10 md:pt-14 pb-16 md:pb-24">
+  <div class="flex items-center justify-between">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 text-sm text-muted hover:text-accent transition-colors duration-500"
     >
-      {number}
-    </div>
-    <div class="col-span-12 md:col-span-9 lg:col-span-10">
-      <h1
-        class="font-display font-light text-text leading-[0.95] tracking-[-0.025em] text-[clamp(3rem,8vw,6.5rem)]"
-      >
-        {title}
-      </h1>
-      {
-        subtitle && (
-          <p class="mt-6 md:mt-8 max-w-[58ch] text-base md:text-lg text-muted leading-relaxed">
-            {subtitle}
-          </p>
-        )
-      }
-    </div>
+      <span aria-hidden="true" class="font-display">←</span>
+      <span>indice</span>
+    </a>
+    <span class="numerals text-sm text-muted" aria-hidden="true">
+      Stanza {number} <span class="opacity-60">/ {total}</span>
+    </span>
+  </div>
+
+  <div class="mt-20 md:mt-32 max-w-[28ch]">
+    <h1
+      class="font-display font-light text-text leading-[0.95] tracking-[-0.025em] text-[clamp(3rem,9vw,7.5rem)]"
+    >
+      {title}<span class="text-mark">.</span>
+    </h1>
+    {
+      subtitle && (
+        <p class="mt-8 md:mt-10 max-w-[58ch] text-base md:text-lg text-text/85 leading-relaxed">
+          {subtitle}
+        </p>
+      )
+    }
   </div>
 </header>
