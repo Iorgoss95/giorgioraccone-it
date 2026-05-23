@@ -1,20 +1,25 @@
 @import "tailwindcss";
 
 @import "@fontsource-variable/geist/index.css";
-@import "@fontsource-variable/geist-mono/index.css";
-@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
 
 @theme {
-  --color-bg: #0a0a0a;
-  --color-surface: #111111;
-  --color-border: rgba(255, 255, 255, 0.06);
-  --color-text: #e8e8e3;
-  --color-muted: #6a6a66;
-  --color-accent: #c8b18a;
+  /* Palette: archivio tipografico modernista italiano (Olivetti / Pintori).
+     Bruno-nero tinto caldo, avorio per il testo, ambra come segno,
+     ruggine Olivetti come secondario. Mai #000 o #fff. */
+
+  --color-bg: #14110d; /* bruno notte */
+  --color-surface: #1c1813;
+  --color-border: rgba(236, 222, 192, 0.08);
+  --color-rule: rgba(236, 222, 192, 0.18);
+  --color-text: #ece6dc; /* avorio caldo */
+  --color-muted: #8a8276;
+  --color-accent: #d4a574; /* ambra */
+  --color-mark: #c5421f; /* ruggine Olivetti */
 
   --font-sans: "Geist Variable", system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", monospace;
-  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-display:
+    "Bricolage Grotesque Variable", "Geist Variable", system-ui, sans-serif;
 }
 
 @layer base {
@@ -26,7 +31,10 @@
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "ss02";
+    font-feature-settings:
+      "ss01",
+      "ss02",
+      "tnum" 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -37,13 +45,19 @@
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-bg);
+    background-color: var(--color-mark);
+    color: var(--color-text);
   }
 
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 1px;
   }
 
   ::-webkit-scrollbar {
@@ -54,10 +68,24 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(236, 222, 192, 0.1);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(236, 222, 192, 0.2);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility numerals {
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-variant-numeric: tabular-nums lining-nums;
 }

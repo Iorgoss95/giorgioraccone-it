@@ -9,11 +9,22 @@ const experiences = [
     role: "Frontend Engineer",
     location: "Milano",
     notes: [
-      "Migrazione dell'intera piattaforma a Next.js.",
-      "Responsabile tecnico della nuova libreria di componenti frontend, costruita su Tailwind e shadcn/ui durante il rebranding del prodotto.",
-      "Pubblicazione e gestione dell'app aziendale su App Store e Google Play — pacchetti, certificati, revisioni.",
+      "Guida tecnica della migrazione dell'intera piattaforma legale da React a Next.js (App Router, Server Components, streaming SSR).",
+      "Responsabile della libreria di componenti UI condivisa, costruita su Tailwind CSS, shadcn/ui e Radix Primitives, nata durante il rebranding del prodotto e oggi base di tutta l'esperienza cliente e operativa.",
+      "Sviluppo dell'app mobile aziendale in React Native: pubblicazione e mantenimento su App Store e Google Play, gestione di certificati, build pipeline e revisioni.",
+      "Integrazione di feature AI nel prodotto (chat assistita, generazione documenti) lato frontend, lavorando direttamente con stream e tool calls.",
     ],
-    stack: ["React", "Next.js", "TypeScript", "Tailwind", "shadcn/ui"],
+    stack: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "React Native",
+      "Tanstack Query",
+      "Zustand",
+      "Storybook",
+    ],
   },
   {
     period: "2022 — 2023",
@@ -22,9 +33,18 @@ const experiences = [
     location: "Milano",
     notes: [
       "Progettazione e sviluppo della libreria UI alla base del design system aziendale, in collaborazione stretta col team UX/UI.",
+      "Componenti tipizzati, documentati in Storybook e distribuiti come pacchetto interno consumato da più applicazioni.",
       "Test unitari e di integrazione con Jest e React Testing Library, in ciclo Agile Scrum.",
     ],
-    stack: ["React", "TypeScript", "Jest", "Storybook"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Storybook",
+      "Jest",
+      "React Testing Library",
+      "Styled Components",
+      "Figma",
+    ],
   },
   {
     period: "2021 — 2022",
@@ -32,11 +52,19 @@ const experiences = [
     role: "Software Engineer · Analyst",
     location: "Milano",
     notes: [
-      "Team Front-End per RCS MediaGroup (Corriere della Sera, Gazzetta dello Sport).",
-      "Supporto attivo alle redazioni: impaginazione, componenti grafici, banner, integrazioni social.",
-      "CI/CD con GitLab e Jenkins.",
+      "Team Front-End sul cliente RCS MediaGroup (Corriere della Sera, Gazzetta dello Sport).",
+      "Supporto attivo alle redazioni: impaginazione editoriale, componenti grafici, banner pubblicitari, integrazioni social e tag di tracciamento.",
+      "Pipeline CI/CD con GitLab e Jenkins; deploy multi-ambiente.",
     ],
-    stack: ["HTML", "CSS", "JavaScript", "Node.js"],
+    stack: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Node.js",
+      "GitLab CI",
+      "Jenkins",
+      "Tealium",
+    ],
   },
   {
     period: "2019 — 2020",
@@ -44,49 +72,65 @@ const experiences = [
     role: "RPA Developer",
     location: "Milano",
     notes: [
-      "Sviluppo di processi robotici di automazione per cliente finance/banking.",
-      "Process Design Document, integrazione, supporto al prodotto.",
+      "Sviluppo di processi di Robotic Process Automation per un cliente finance/banking di primaria fascia.",
+      "Process Design Document, integrazione con sistemi legacy, supporto al prodotto in produzione.",
     ],
-    stack: ["BluePrism", "SQL Server", "C#"],
+    stack: ["Blue Prism", "SQL Server", "C#", ".NET"],
   },
+];
+
+const tools = [
+  "Git",
+  "GitHub Actions",
+  "Vercel",
+  "Vite",
+  "ESLint",
+  "Prettier",
+  "MDX",
+  "Astro",
+  "Figma",
 ];
 ---
 
 <BaseLayout
   title="Lavoro — Giorgio Raccone"
-  description="Esperienze, ruoli, design systems."
+  description="Cinque anni di sviluppo frontend tra design system, app mobile, redazioni online e automazione."
 >
   <PageHeader
     number="01"
     title="Lavoro"
-    subtitle="Quattro tappe, in ordine inverso. Frontend, design system, qualche detour tecnico."
+    subtitle="Cinque anni in ordine inverso. Frontend engineering tra design system, app mobile, redazioni online e automazione di processo."
   />
 
-  <section class="px-6 md:px-16 pb-24">
-    <ol class="max-w-4xl">
+  <section class="px-6 md:px-16 pb-16">
+    <ol>
       {
-        experiences.map((exp) => (
-          <li class="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-4 md:gap-12 py-10 border-t border-border">
-            <div class="font-mono text-xs text-muted tracking-wider pt-1">
-              {exp.period}
+        experiences.map((exp, i) => (
+          <li class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-6 py-12 md:py-16 border-t border-rule last:border-b">
+            <div class="col-span-2 md:col-span-1 numerals font-display text-3xl md:text-5xl font-medium text-mark leading-none">
+              {String(i + 1).padStart(2, "0")}
             </div>
-            <div>
-              <h2 class="font-display text-2xl md:text-3xl font-light tracking-[-0.01em]">
+            <div class="col-span-10 md:col-span-3 lg:col-span-3">
+              <div class="numerals text-sm text-muted">{exp.period}</div>
+              <div class="mt-1 text-sm text-muted">{exp.location}</div>
+            </div>
+            <div class="col-span-12 md:col-span-8">
+              <h2 class="font-display text-3xl md:text-5xl font-light tracking-[-0.02em] leading-[0.95]">
                 {exp.company}
               </h2>
-              <p class="mt-1 font-sans text-sm text-muted">
-                {exp.role} · {exp.location}
+              <p class="mt-2 text-base text-accent">
+                {exp.role}
               </p>
-              <ul class="mt-6 space-y-3 max-w-2xl">
+              <ul class="mt-7 space-y-4 max-w-[62ch]">
                 {exp.notes.map((note) => (
-                  <li class="font-sans text-[15px] leading-relaxed text-text/90">
+                  <li class="text-[15px] leading-relaxed text-text/90">
                     {note}
                   </li>
                 ))}
               </ul>
-              <ul class="mt-6 flex flex-wrap gap-x-4 gap-y-2">
+              <ul class="mt-7 flex flex-wrap gap-x-2 gap-y-2">
                 {exp.stack.map((s) => (
-                  <li class="font-mono text-[11px] text-muted tracking-wider uppercase">
+                  <li class="text-xs text-text/80 border border-rule px-2.5 py-1 rounded-sm">
                     {s}
                   </li>
                 ))}
@@ -96,5 +140,25 @@ const experiences = [
         ))
       }
     </ol>
+
+    <div
+      class="mt-16 md:mt-24 grid grid-cols-12 gap-x-6 md:gap-x-10 pt-12 border-t border-rule"
+    >
+      <div class="col-span-12 md:col-span-4">
+        <h2 class="font-display text-2xl md:text-3xl font-light tracking-[-0.015em]">
+          Strumenti<span class="text-mark">.</span>
+        </h2>
+        <p class="mt-3 max-w-[34ch] text-sm text-muted leading-relaxed">
+          Cose che uso ogni giorno o quasi, fuori dallo stack principale.
+        </p>
+      </div>
+      <ul class="col-span-12 md:col-span-8 mt-4 md:mt-0 flex flex-wrap gap-x-2 gap-y-2">
+        {tools.map((t) => (
+          <li class="text-xs text-text/80 border border-rule px-2.5 py-1 rounded-sm">
+            {t}
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 </BaseLayout>
