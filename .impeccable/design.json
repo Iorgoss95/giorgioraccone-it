@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-05-23T15:30:00Z",
+  "title": "Design System: giorgioraccone.it",
+  "extensions": {
+    "colorMeta": {
+      "bruno-notte": {
+        "role": "neutral",
+        "displayName": "Bruno notte",
+        "canonical": "#14110d",
+        "tonalRamp": ["#0a0907", "#14110d", "#1c1813", "#2a2520", "#3e3830", "#5a5248", "#7a6f62", "#9a8e7e"]
+      },
+      "bruno-profondo": {
+        "role": "neutral",
+        "displayName": "Bruno profondo",
+        "canonical": "#1c1813",
+        "tonalRamp": ["#0a0907", "#14110d", "#1c1813", "#2a2520", "#3e3830", "#5a5248", "#7a6f62", "#9a8e7e"]
+      },
+      "avorio-caldo": {
+        "role": "neutral",
+        "displayName": "Avorio caldo",
+        "canonical": "#ece6dc",
+        "tonalRamp": ["#2a2520", "#403930", "#5a5248", "#7a6f62", "#9a8e7e", "#bab0a0", "#d4cbbb", "#ece6dc"]
+      },
+      "caolino": {
+        "role": "neutral",
+        "displayName": "Caolino",
+        "canonical": "#8a8276",
+        "tonalRamp": ["#2a2520", "#403930", "#5a5248", "#6a6258", "#8a8276", "#a8a094", "#c6bfb1", "#e2dccd"]
+      },
+      "ambra-tenue": {
+        "role": "primary",
+        "displayName": "Ambra tenue",
+        "canonical": "#d4a574",
+        "tonalRamp": ["#3a2a16", "#5a4424", "#7a5e34", "#a07d4c", "#c49664", "#d4a574", "#e2b88f", "#f0d2b2"]
+      },
+      "ruggine": {
+        "role": "secondary",
+        "displayName": "Ruggine Olivetti",
+        "canonical": "#c5421f",
+        "tonalRamp": ["#3a1208", "#5a1d10", "#7a2818", "#9a321f", "#c5421f", "#d96243", "#e88a6e", "#f4b5a2"]
+      },
+      "bordo-sottile": {
+        "role": "neutral",
+        "displayName": "Bordo sottile",
+        "canonical": "#ece6dc14",
+        "tonalRamp": []
+      },
+      "riga-divisoria": {
+        "role": "neutral",
+        "displayName": "Riga divisoria",
+        "canonical": "#ece6dc2e",
+        "tonalRamp": []
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nome nella home e titoli H1 nelle stanze interne. Massimo un'occorrenza per pagina."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titoli H2 di voci di lista (nomi azienda, nomi discipline)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titoli di sezioni minori (es. 'Strumenti')."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragrafi narrativi. Larghezza massima 50–62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Stack tags, metadati numerici (date, frequenze, città)."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "transition-link",
+        "value": "color 500ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hover su link e numeri di lista. Esponenziale ease-out lungo, mai bounce."
+      },
+      {
+        "name": "transition-arrow",
+        "value": "transform 500ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Freccia → trasla di +2px su hover delle voci stanza."
+      }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "48rem" },
+      { "name": "lg", "value": "64rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Stack Tag",
+      "kind": "chip",
+      "refersTo": "tag-stack",
+      "description": "Pillola quasi invisibile per tecnologie nello stack. Statica, non cliccabile.",
+      "html": "<li class=\"ds-tag-stack\">TypeScript</li>",
+      "css": ".ds-tag-stack { display: inline-block; font-family: var(--font-sans, system-ui), sans-serif; font-size: 0.75rem; color: rgba(236, 230, 220, 0.8); background: transparent; border: 1px solid rgba(236, 230, 220, 0.18); border-radius: 2px; padding: 0.25rem 0.625rem; list-style: none; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "link-text",
+      "description": "Link inline che cambia colore al passaggio, senza sottolineatura.",
+      "html": "<a class=\"ds-link-text\" href=\"#\">lavoro</a>",
+      "css": ".ds-link-text { color: #ece6dc; text-decoration: none; transition: color 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-link-text:hover { color: #d4a574; } .ds-link-text:focus-visible { outline: 2px solid #d4a574; outline-offset: 4px; border-radius: 1px; }"
+    },
+    {
+      "name": "Underlined Link",
+      "kind": "custom",
+      "refersTo": "link-underlined",
+      "description": "Link sottolineato per il footer. Sottolineatura sottile, colorata su hover.",
+      "html": "<a class=\"ds-link-underlined\" href=\"#\">Email</a>",
+      "css": ".ds-link-underlined { color: #ece6dc; text-decoration: underline; text-decoration-color: rgba(236, 230, 220, 0.18); text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color 300ms cubic-bezier(0.16, 1, 0.3, 1), text-decoration-color 300ms; } .ds-link-underlined:hover { color: #d4a574; text-decoration-color: #d4a574; }"
+    },
+    {
+      "name": "List Row (Esperienza)",
+      "kind": "card",
+      "refersTo": "list-row",
+      "description": "Riga di lista a 12-col: numero progressivo grande in ruggine, metadati, contenuto. È la forma ricorrente di /lavoro e /movimento.",
+      "html": "<li class=\"ds-list-row\"><div class=\"ds-list-row__num\">01</div><div class=\"ds-list-row__meta\"><div>2023 — oggi</div><div class=\"ds-list-row__meta-sub\">Milano</div></div><div class=\"ds-list-row__body\"><h2 class=\"ds-list-row__title\">Lexdo.it</h2><p class=\"ds-list-row__role\">Frontend Engineer</p><p class=\"ds-list-row__text\">Migrazione della piattaforma a Next.js, libreria UI condivisa.</p></div></li>",
+      "css": ".ds-list-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem 2.5rem; padding: 4rem 0; border-top: 1px solid rgba(236, 230, 220, 0.18); list-style: none; font-family: var(--font-sans, system-ui), sans-serif; color: #ece6dc; } .ds-list-row__num { grid-column: span 1; font-family: var(--font-display, system-ui), sans-serif; font-size: 3rem; font-weight: 500; color: #c5421f; line-height: 1; font-feature-settings: 'tnum' 1, 'lnum' 1; } .ds-list-row__meta { grid-column: span 3; font-size: 0.875rem; color: #8a8276; } .ds-list-row__meta-sub { margin-top: 0.25rem; } .ds-list-row__body { grid-column: span 8; } .ds-list-row__title { font-family: var(--font-display, system-ui), sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 300; letter-spacing: -0.02em; line-height: 0.95; margin: 0; } .ds-list-row__role { margin: 0.5rem 0 0; color: #d4a574; font-size: 1rem; } .ds-list-row__text { margin: 1.75rem 0 0; max-width: 62ch; line-height: 1.65; color: rgba(236, 230, 220, 0.9); }"
+    },
+    {
+      "name": "Page Header (Stanza)",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Header pagina interna: numero stanza enorme in ruggine come segno dominante, accanto al titolo H1.",
+      "html": "<header class=\"ds-page-header\"><a class=\"ds-page-header__back\" href=\"#\">← indice</a><div class=\"ds-page-header__row\"><div class=\"ds-page-header__num\" aria-hidden=\"true\">01</div><div class=\"ds-page-header__title-wrap\"><h1 class=\"ds-page-header__title\">Lavoro</h1><p class=\"ds-page-header__subtitle\">Cinque anni in ordine inverso.</p></div></div></header>",
+      "css": ".ds-page-header { padding: 2.5rem 4rem 5rem; color: #ece6dc; font-family: var(--font-sans, system-ui), sans-serif; } .ds-page-header__back { font-size: 0.875rem; color: #8a8276; text-decoration: none; transition: color 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-page-header__back:hover { color: #d4a574; } .ds-page-header__row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem 2.5rem; align-items: end; margin-top: 6rem; } .ds-page-header__num { grid-column: span 2; font-family: var(--font-display, system-ui), sans-serif; font-size: clamp(5rem, 16vw, 11rem); font-weight: 500; color: #c5421f; line-height: 1; letter-spacing: -0.04em; font-feature-settings: 'tnum' 1, 'lnum' 1; } .ds-page-header__title-wrap { grid-column: span 10; } .ds-page-header__title { font-family: var(--font-display, system-ui), sans-serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; margin: 0; } .ds-page-header__subtitle { margin: 2rem 0 0; max-width: 58ch; color: #8a8276; font-size: 1.125rem; line-height: 1.65; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "L'Oggetto Italiano",
+    "overview": "Il sito si comporta come un oggetto di design italiano contemporaneo: una lampada FLOS, una sedia Kartell, una caffettiera ALESSI. Non è un archivio nostalgico né un catalogo museale; è un oggetto industriale del 2026, costruito con la disciplina di un brand di product design italiano e la chiarezza espositiva di Apple. Il riferimento è il modernismo italiano contemporaneo — FLOS, Kartell, Magis, B&B Italia, Cassina — applicato all'interfaccia web. Da questa famiglia eredita tre cose: la proporzione come strumento primario di linguaggio, la materialità calda del fondo (mai bianco clinico, mai nero assoluto), la chirurgia del colore — un solo accento decisivo, usato dove conta. Da Apple eredita la chiarezza gerarchica: il visitatore non deve mai chiedersi cosa stia guardando.",
+    "keyCharacteristics": [
+      "Fondo bruno tinto caldo, non nero. Tinta più che valore.",
+      "Tipografia: una display geometrica (Bricolage) + una sans neutra (Geist). Due famiglie, due ruoli.",
+      "Un solo 'segno' caldo: il punto fermo color ruggine alla fine dei titoli importanti. Mai più di uno per pagina.",
+      "Composizione su griglia 12-col, ma le asimmetrie sono calme, mai gridate.",
+      "Spazio bianco generoso. Densità misurata, non densità urlante.",
+      "Nessuna animazione che chieda attenzione. Le transizioni servono solo la lettura."
+    ],
+    "rules": [
+      {
+        "name": "La Regola del Segno Unico",
+        "body": "Il colore ruggine (#c5421f) è un segno, non un accento. Compare al massimo tre volte per pagina: punto-titolo, numeri di lista, selezione. Mai per decorazione. Mai su pulsanti generici.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regola del Bruno",
+        "body": "Il fondo è bruno tinto, non nero. Se si trova #000 o #0a0a0a nel codice, è un errore. Il fondo deve avere un'anima calda anche quando non si nota.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regola del Display Unico",
+        "body": "font-display (Bricolage) compare al massimo per il titolo della pagina e i titoli H2 delle voci di lista. Non sui paragrafi, non sui label, non sui metadati. La sua rarità è il punto.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regola dei 60 Caratteri",
+        "body": "I paragrafi di testo non superano mai max-width: 62ch. Una colonna di lettura è una colonna di lettura, non un muro di testo a tutta larghezza.",
+        "section": "typography"
+      },
+      {
+        "name": "Mai italic come voce",
+        "body": "L'italico è proibito come scelta espressiva (Fraunces italic-mode). Può essere usato solo per ragione semantica (es. titoli di opere).",
+        "section": "typography"
+      },
+      {
+        "name": "La Regola del Piatto",
+        "body": "Nessun box-shadow. Nessun backdrop-filter. Nessuna elevazione. Se serve separare due elementi, una linea da 1px fa il lavoro. Se non basta una linea, il problema è di gerarchia, non di profondità.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do trattare il sito come un oggetto industriale italiano: ogni proporzione, ogni rapporto, ogni spazio deve essere pensato.",
+      "Do usare il bruno notte #14110d come fondo. Mai #000, mai #0a0a0a.",
+      "Do lasciare respirare. Spazio generoso tra sezioni.",
+      "Do preferire una griglia 12-col esplicita anche quando un flex basterebbe. La proporzione si vede.",
+      "Do mantenere paragrafi di lettura ≤ 62ch.",
+      "Do allineare i numerali con font-feature-settings: tnum ogni volta che compaiono in colonna.",
+      "Do rispettare prefers-reduced-motion. Le transizioni sono un servizio, non un'identità.",
+      "Do usare nomi descrittivi per i colori (ambra-tenue, bruno-notte), mai accent, primary, gray-700."
+    ],
+    "donts": [
+      "Don't usare ombre. Mai. Né box-shadow, né backdrop-filter, né glow.",
+      "Don't usare gradienti. Né su sfondi, né su testi. Una tinta sola.",
+      "Don't usare il colore ruggine come accento decorativo. È un segno.",
+      "Don't scrivere label in MAIUSCOLO TRACKED-SPACED. È AI scaffolding, non voce.",
+      "Don't usare italic come espediente espressivo (Fraunces-italic mode).",
+      "Don't usare em-dash o doppio trattino. Solo virgole, due punti, parentesi.",
+      "Don't usare side-stripe border. Proibito.",
+      "Don't usare card identiche in griglia con icona + titolo + testo.",
+      "Don't scrivere About me, Let's connect, Get in touch, We craft experiences.",
+      "Don't usare cursori custom, scroll cinematici, glitch, scan lines, monospace ovunque.",
+      "Don't confondere il riferimento Pintori/Olivetti con un'imitazione vintage: il sito guarda al modernismo italiano contemporaneo (FLOS, Kartell, Apple-clarity).",
+      "Don't centrare tutto. Una composizione asimmetrica calma comunica più cura di uno stack centrato."
+    ]
+  }
+}

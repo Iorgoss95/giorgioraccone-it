@@ -56,11 +56,14 @@ Cose che il sito NON deve assolutamente sembrare:
 
 ## Aesthetic lane (nominata)
 
-**Archivio tipografico Olivetti / Pintori — modernismo italiano '60-70.**
-Geometrico, grafico, colore deciso, composizione asimmetrica, numeri e
-lettere usati come elementi grafici. Ingegneria del segno. Non un riferimento
-"per ispirazione vaga": è il vincolo da cui partono le decisioni di font,
-colore e layout.
+**L'Oggetto Italiano — modernismo italiano contemporaneo + chiarezza Apple.**
+Il sito è un oggetto industriale del 2026 nello spirito di **FLOS**,
+**Kartell**, **Magis**, **B&B Italia**: design sofisticato minimal, materia
+calda, proporzioni studiate, un solo accento decisivo. La chiarezza
+gerarchica viene da **Apple**: il visitatore non deve mai chiedersi cosa
+stia guardando. La famiglia tipografica modernista italiana (Olivetti,
+Pintori) è il *retroterra storico*, non l'imitazione vintage: il sito
+guarda al loro presente, non al loro 1962.
 
 ## Design Principles
 
