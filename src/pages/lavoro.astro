@@ -8,6 +8,8 @@ const experiences = [
     company: "Lexdo.it",
     role: "Frontend Engineer",
     location: "Milano",
+    summary:
+      "Frontend lead della piattaforma legale e dell'app mobile. Guido la libreria UI condivisa e l'integrazione delle feature AI lato client.",
     notes: [
       "Guida tecnica della migrazione dell'intera piattaforma legale da React a Next.js (App Router, Server Components, streaming SSR).",
       "Responsabile della libreria di componenti UI condivisa, costruita su Tailwind CSS, shadcn/ui e Radix Primitives, nata durante il rebranding del prodotto e oggi base di tutta l'esperienza cliente e operativa.",
@@ -31,6 +33,8 @@ const experiences = [
     company: "Tecma Solutions",
     role: "Software Developer",
     location: "Milano",
+    summary:
+      "Sviluppo della libreria UI a base del design system aziendale, in collaborazione stretta col team UX/UI.",
     notes: [
       "Progettazione e sviluppo della libreria UI alla base del design system aziendale, in collaborazione stretta col team UX/UI.",
       "Componenti tipizzati, documentati in Storybook e distribuiti come pacchetto interno consumato da più applicazioni.",
@@ -51,6 +55,8 @@ const experiences = [
     company: "Fincons Group",
     role: "Software Engineer · Analyst",
     location: "Milano",
+    summary:
+      "Front-end sul cliente RCS MediaGroup: Corriere della Sera e Gazzetta dello Sport.",
     notes: [
       "Team Front-End sul cliente RCS MediaGroup (Corriere della Sera, Gazzetta dello Sport).",
       "Supporto attivo alle redazioni: impaginazione editoriale, componenti grafici, banner pubblicitari, integrazioni social e tag di tracciamento.",
@@ -71,24 +77,14 @@ const experiences = [
     company: "Accenture Technology",
     role: "RPA Developer",
     location: "Milano",
+    summary:
+      "Automazione di processi finance/banking per un cliente di primaria fascia.",
     notes: [
       "Sviluppo di processi di Robotic Process Automation per un cliente finance/banking di primaria fascia.",
       "Process Design Document, integrazione con sistemi legacy, supporto al prodotto in produzione.",
     ],
     stack: ["Blue Prism", "SQL Server", "C#", ".NET"],
   },
-];
-
-const tools = [
-  "Git",
-  "GitHub Actions",
-  "Vercel",
-  "Vite",
-  "ESLint",
-  "Prettier",
-  "MDX",
-  "Astro",
-  "Figma",
 ];
 ---
 
@@ -97,41 +93,49 @@ const tools = [
   description="Cinque anni di sviluppo frontend tra design system, app mobile, redazioni online e automazione."
 >
   <PageHeader
-    number="01"
+    eyebrow="01 — Percorso"
     title="Lavoro"
     subtitle="Cinque anni in ordine inverso. Frontend engineering tra design system, app mobile, redazioni online e automazione di processo."
   />
 
-  <section class="px-6 md:px-16 pb-20 md:pb-28">
-    <ol>
+  <section class="max-w-[88rem] mx-auto px-6 md:px-10 pb-24 md:pb-32">
+    <ol class="border-t border-rule">
       {
         experiences.map((exp, i) => (
-          <li class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-6 py-14 md:py-20 border-t border-rule last:border-b">
-            <div class="col-span-12 md:col-span-3 lg:col-span-3">
-              <div class="numerals text-sm text-muted flex items-center gap-3">
-                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <span class="h-px flex-1 bg-rule md:max-w-[2.5rem]"></span>
+          <li class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-6 py-14 md:py-20 border-b border-rule">
+            <div class="col-span-12 md:col-span-3">
+              <div class="numerals text-sm text-accent font-medium">
+                {String(i + 1).padStart(2, "0")}
               </div>
-              <div class="mt-3 numerals text-sm text-text/90">{exp.period}</div>
-              <div class="mt-1 text-sm text-muted">{exp.location}</div>
+              <div class="mt-4 numerals text-base text-ink font-medium">
+                {exp.period}
+              </div>
+              <div class="mt-1 text-sm text-ash">{exp.location}</div>
             </div>
             <div class="col-span-12 md:col-span-9">
-              <h2 class="font-display text-3xl md:text-5xl font-light tracking-[-0.02em] leading-[0.95]">
-                {exp.company}
+              <h2 class="font-display font-normal text-3xl md:text-5xl tracking-[-0.02em] leading-[1.02] text-ink">
+                {exp.company}<span class="text-accent">.</span>
               </h2>
-              <p class="mt-3 text-base text-accent">
+              <p class="mt-2 text-base md:text-lg text-accent font-medium">
                 {exp.role}
               </p>
-              <ul class="mt-8 space-y-4 max-w-[62ch]">
+              <p class="mt-6 max-w-[62ch] text-base md:text-lg text-charcoal leading-relaxed">
+                {exp.summary}
+              </p>
+              <ul class="mt-8 space-y-4 max-w-[62ch] list-none">
                 {exp.notes.map((note) => (
-                  <li class="text-[15px] leading-relaxed text-text/90">
+                  <li class="relative pl-5 text-[15px] leading-relaxed text-charcoal">
+                    <span
+                      class="absolute left-0 top-[0.62em] w-2 h-2 rounded-full bg-accent/35"
+                      aria-hidden="true"
+                    />
                     {note}
                   </li>
                 ))}
               </ul>
               <ul class="mt-8 flex flex-wrap gap-x-2 gap-y-2">
                 {exp.stack.map((s) => (
-                  <li class="text-xs text-text/80 border border-rule px-2.5 py-1 rounded-sm">
+                  <li class="text-xs md:text-sm text-ink bg-paper border border-mist px-2.5 py-1 rounded-md hover:border-accent hover:text-accent transition-colors duration-300">
                     {s}
                   </li>
                 ))}
@@ -141,25 +145,5 @@ const tools = [
         ))
       }
     </ol>
-
-    <div
-      class="mt-20 md:mt-32 grid grid-cols-12 gap-x-6 md:gap-x-10 pt-14 border-t border-rule"
-    >
-      <div class="col-span-12 md:col-span-4">
-        <h2 class="font-display text-2xl md:text-3xl font-light tracking-[-0.015em]">
-          Strumenti
-        </h2>
-        <p class="mt-3 max-w-[34ch] text-sm text-muted leading-relaxed">
-          Cose che uso ogni giorno o quasi, fuori dallo stack principale.
-        </p>
-      </div>
-      <ul class="col-span-12 md:col-span-8 mt-6 md:mt-0 flex flex-wrap gap-x-2 gap-y-2">
-        {tools.map((t) => (
-          <li class="text-xs text-text/80 border border-rule px-2.5 py-1 rounded-sm">
-            {t}
-          </li>
-        ))}
-      </ul>
-    </div>
   </section>
 </BaseLayout>

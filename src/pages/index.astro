@@ -1,18 +1,42 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const rooms = [
+const skills = [
+  { group: "Linguaggi", items: ["TypeScript", "JavaScript", "HTML", "CSS"] },
   {
-    n: "01",
-    label: "Lavoro",
-    href: "/lavoro",
-    note: "Cinque anni costruendo interfacce: design system, app mobile, redazioni online.",
+    group: "Framework & runtime",
+    items: ["React", "Next.js", "React Native", "Astro", "Node.js"],
   },
   {
-    n: "02",
-    label: "Movimento",
+    group: "Design system & UI",
+    items: ["Tailwind CSS", "shadcn/ui", "Radix", "Storybook", "Figma"],
+  },
+  {
+    group: "Stato & dati",
+    items: ["Tanstack Query", "Zustand", "Zod", "MDX"],
+  },
+  {
+    group: "Test & qualità",
+    items: ["Jest", "React Testing Library", "ESLint", "Prettier"],
+  },
+  {
+    group: "Delivery",
+    items: ["Git", "GitHub Actions", "Vercel", "App Store", "Google Play"],
+  },
+];
+
+const featured = [
+  {
+    href: "/lavoro",
+    label: "Lavoro",
+    note: "Cinque anni costruendo interfacce: design system, app mobile, redazioni online, feature AI.",
+    cta: "Apri il percorso",
+  },
+  {
     href: "/movimento",
-    note: "Tennis, motocross, calisthenics. Una pratica fisica contro la sedentarietà del mestiere.",
+    label: "Movimento",
+    note: "Tennis, motocross, calisthenics. Una pratica fisica disciplinata contro la sedentarietà del mestiere.",
+    cta: "Apri la pratica",
   },
 ];
 ---
@@ -22,59 +46,123 @@ const rooms = [
   description="Sito personale di Giorgio Raccone, frontend engineer specializzato in design system e prodotti React/Next.js."
 >
   <section
-    class="flex-1 flex flex-col px-6 md:px-16 pt-20 md:pt-32 pb-12"
+    class="max-w-[88rem] mx-auto px-6 md:px-10 pt-16 md:pt-28 pb-20 md:pb-32"
   >
-    <header class="max-w-[14ch]">
-      <h1
-        class="font-display font-light text-text leading-[0.92] tracking-[-0.03em] text-[clamp(3rem,11vw,9rem)]"
+    <p class="text-sm md:text-base font-medium text-accent numerals mb-6">
+      01 — Ciao
+    </p>
+    <h1
+      class="font-display font-normal text-ink leading-[0.95] tracking-[-0.025em] text-[clamp(3rem,11vw,9.5rem)] max-w-[14ch]"
+    >
+      Sono Giorgio<span class="text-accent">,</span><br />
+      <span class="italic font-normal">costruisco</span> interfacce<span class="text-accent">.</span>
+    </h1>
+
+    <div class="mt-12 md:mt-16 grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-10 items-start">
+      <p
+        class="col-span-12 md:col-span-7 lg:col-span-6 text-lg md:text-xl text-charcoal leading-relaxed max-w-[52ch]"
       >
-        Giorgio Raccone<span class="text-mark">.</span>
-      </h1>
-    </header>
-
-    <div class="mt-12 md:mt-16 max-w-[52ch]">
-      <p class="text-lg md:text-xl text-text/90 leading-relaxed">
-        Frontend engineer. Costruisco interfacce e design system per
-        prodotti digitali in <strong class="font-medium text-text">React</strong>,
-        <strong class="font-medium text-text">Next.js</strong> e
-        <strong class="font-medium text-text">TypeScript</strong>. Vivo
-        tra il Piemonte e Milano.
+        Frontend engineer con base tra il <span class="marker">Piemonte</span>
+        e <span class="marker">Milano</span>. Lavoro su <strong class="font-medium text-ink">React</strong>,
+        <strong class="font-medium text-ink">Next.js</strong> e
+        <strong class="font-medium text-ink">TypeScript</strong>, con un
+        debole per i design system e per le interfacce che invecchiano bene.
+        Da due anni sono in <a
+          href="https://lexdo.it"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent underline decoration-mist underline-offset-4 hover:decoration-accent transition-colors"
+        >Lexdo.it</a>.
       </p>
-      <p class="mt-5 max-w-[44ch] text-base text-muted leading-relaxed">
-        Questo è un sito in due voci. Niente blog, niente newsletter,
-        niente form di contatto. Le coordinate sono in fondo.
-      </p>
+      <div class="col-span-12 md:col-span-5 lg:col-span-6 lg:pl-10 lg:border-l border-mist">
+        <p class="text-base md:text-lg text-charcoal leading-relaxed max-w-[42ch]">
+          Questo è un sito in due voci: il lavoro e il movimento. Nessun blog,
+          nessuna newsletter, nessun form di contatto. I canali utili sono
+          tutti <a
+            href="#contatti"
+            class="text-accent underline decoration-mist underline-offset-4 hover:decoration-accent transition-colors"
+          >in fondo</a>.
+        </p>
+      </div>
     </div>
+  </section>
 
-    <nav class="mt-32 md:mt-48" aria-label="Stanze">
-      <ul>
-        {
-          rooms.map((room) => (
-            <li class="border-t border-rule last:border-b">
-              <a
-                href={room.href}
-                class="group grid grid-cols-12 gap-x-6 md:gap-x-10 items-baseline py-8 md:py-12 transition-colors duration-500"
-              >
-                <span class="col-span-2 md:col-span-1 numerals text-sm md:text-base text-muted group-hover:text-text transition-colors duration-500">
-                  {room.n}
-                </span>
-                <span class="col-span-10 md:col-span-4 lg:col-span-3 font-display text-4xl md:text-6xl font-light tracking-[-0.02em] leading-none group-hover:text-accent transition-colors duration-500">
-                  {room.label}
-                </span>
-                <span class="hidden md:block md:col-span-6 lg:col-span-7 text-sm text-muted leading-relaxed max-w-[50ch]">
-                  {room.note}
-                </span>
+  <section
+    class="max-w-[88rem] mx-auto px-6 md:px-10 pb-24 md:pb-32"
+    aria-labelledby="skills-title"
+  >
+    <div class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-6 items-baseline border-t border-rule pt-10 md:pt-14">
+      <div class="col-span-12 md:col-span-4">
+        <p class="text-sm font-medium text-accent numerals mb-3">02 — Stack</p>
+        <h2
+          id="skills-title"
+          class="font-display font-normal text-3xl md:text-4xl tracking-[-0.015em]"
+        >
+          Quello che <span class="italic">uso</span> ogni giorno
+        </h2>
+      </div>
+      <div class="col-span-12 md:col-span-8">
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+          {
+            skills.map((s) => (
+              <div>
+                <dt class="text-xs uppercase tracking-[0.15em] text-ash mb-3">
+                  {s.group}
+                </dt>
+                <dd>
+                  <ul class="flex flex-wrap gap-x-2 gap-y-2">
+                    {s.items.map((it) => (
+                      <li class="text-sm text-ink bg-paper border border-mist px-2.5 py-1 rounded-md hover:border-accent hover:text-accent transition-colors duration-300">
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="max-w-[88rem] mx-auto px-6 md:px-10 pb-24 md:pb-40"
+    aria-labelledby="sezioni-title"
+  >
+    <p class="text-sm font-medium text-accent numerals mb-3">03 — Sezioni</p>
+    <h2
+      id="sezioni-title"
+      class="font-display font-normal text-3xl md:text-4xl tracking-[-0.015em] mb-10 md:mb-14"
+    >
+      Due voci<span class="text-accent">.</span>
+    </h2>
+
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+      {
+        featured.map((f) => (
+          <li>
+            <a
+              href={f.href}
+              class="group block h-full bg-paper border border-mist rounded-2xl p-7 md:p-9 transition-all duration-300 hover:border-accent hover:-translate-y-0.5 hover:shadow-[0_18px_48px_-32px_rgba(91,65,213,0.5)]"
+            >
+              <h3 class="font-display text-5xl md:text-6xl font-normal tracking-[-0.02em] leading-none">
+                {f.label}<span class="text-accent">.</span>
+              </h3>
+              <p class="mt-6 text-base text-charcoal leading-relaxed max-w-[42ch]">
+                {f.note}
+              </p>
+              <span class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-accent">
+                {f.cta}
                 <span
-                  class="hidden md:block md:col-span-1 text-2xl text-muted text-right group-hover:text-accent group-hover:translate-x-2 transition-all duration-500"
+                  class="transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"
-                >
-                  →
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+                >→</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </BaseLayout>

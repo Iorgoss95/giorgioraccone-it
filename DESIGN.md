@@ -1,52 +1,62 @@
 ---
 name: giorgioraccone.it
-description: Sito personale di Giorgio Raccone — design industriale italiano applicato al web.
+description: Sito personale di Giorgio Raccone — aggiornamento light e pop del vecchio sito.
 colors:
-  bruno-notte: "#14110d"
-  bruno-profondo: "#1c1813"
-  avorio-caldo: "#ece6dc"
-  caolino: "#8a8276"
-  ambra-tenue: "#d4a574"
-  ruggine: "#c5421f"
-  bordo-sottile: "#ece6dc14"
-  riga-divisoria: "#ece6dc2e"
+  bg: "#f7f4ef"
+  paper: "#ffffff"
+  ink: "#161616"
+  charcoal: "#3a3a3a"
+  ash: "#6b6b66"
+  mist: "#e8e3d9"
+  rule: "#cfc8b9"
+  accent: "#5b41d5"
+  accent-hover: "#4830b8"
+  highlight: "#b6ff9b"
+  mint: "#5be2d1"
+  coral: "#ff5f3c"
 typography:
   display:
-    fontFamily: "Bricolage Grotesque Variable, Geist Variable, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 8vw, 6.5rem)"
-    fontWeight: 300
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontSize: "clamp(3rem, 11vw, 9.5rem)"
+    fontWeight: 400
     lineHeight: 0.95
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Bricolage Grotesque Variable, Geist Variable, system-ui, sans-serif"
+    fontFamily: "Playfair Display, Georgia, serif"
     fontSize: "clamp(2rem, 5vw, 3rem)"
-    fontWeight: 300
-    lineHeight: 0.95
+    fontWeight: 400
+    lineHeight: 1.02
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Bricolage Grotesque Variable, Geist Variable, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 300
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontSize: "2rem"
+    fontWeight: 400
     lineHeight: 1.15
     letterSpacing: "-0.015em"
   body:
-    fontFamily: "Geist Variable, system-ui, -apple-system, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "Instrument Sans Variable, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: "normal"
   label:
-    fontFamily: "Geist Variable, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 400
+    fontFamily: "Instrument Sans Variable, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: "normal"
+  eyebrow:
+    fontFamily: "Instrument Sans Variable, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "normal"
 rounded:
-  none: "0"
-  hairline: "1px"
-  sm: "2px"
+  sm: "0.375rem"
+  md: "0.75rem"
+  lg: "1rem"
+  card: "1.25rem"
 spacing:
-  hairline: "1px"
   xs: "0.25rem"
   sm: "0.5rem"
   md: "1rem"
@@ -55,278 +65,276 @@ spacing:
   hero: "clamp(4rem, 10vw, 8rem)"
 components:
   link-text:
-    textColor: "{colors.avorio-caldo}"
+    textColor: "{colors.ink}"
   link-text-hover:
-    textColor: "{colors.ambra-tenue}"
-  link-underlined:
-    textColor: "{colors.avorio-caldo}"
-  link-underlined-hover:
-    textColor: "{colors.ambra-tenue}"
+    textColor: "{colors.accent}"
+  link-accent:
+    textColor: "{colors.accent}"
   tag-stack:
-    backgroundColor: "transparent"
-    textColor: "{colors.avorio-caldo}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
     padding: "0.25rem 0.625rem"
-  list-row:
-    backgroundColor: "transparent"
-    textColor: "{colors.avorio-caldo}"
-    padding: "3rem 0"
+  tag-stack-hover:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.accent}"
+  card-section:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "2rem 2.25rem"
+  card-section-hover:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
 ---
 
 # Design System: giorgioraccone.it
 
 ## 1. Overview
 
-**Creative North Star: "L'Oggetto Italiano"**
+**Creative North Star: "L'aggiornamento personale"**
 
-Il sito si comporta come un oggetto di design italiano contemporaneo: una
-lampada FLOS, una sedia Kartell, una caffettiera ALESSI. Non è un archivio
-nostalgico né un catalogo museale; è un oggetto industriale del 2026,
-costruito con la disciplina di un brand di product design italiano e la
-chiarezza espositiva di Apple. Il riferimento è il **modernismo italiano
-contemporaneo** — FLOS, Kartell, Magis, B&B Italia, Cassina — applicato
-all'interfaccia web.
+Questo sito è la versione 2026 di [giorgioraccone.it](https://giorgioraccone.it/),
+fatto nel 2020. Tutto è cambiato (stack, layout, tipografia) tranne la
+voce: in prima persona, calda, italiana, con un colore acceso che porta
+identità. Il vecchio sito aveva theme-switcher con palette pop (verde
+lime, viola, mint, coral); il nuovo eredita quella tavolozza ma la usa
+con disciplina di product designer, non di studente entusiasta.
 
-Da questa famiglia eredita tre cose: (a) la **proporzione** come strumento
-primario di linguaggio, (b) la **materialità calda** del fondo (mai bianco
-clinico, mai nero assoluto), (c) la **chirurgia del colore** — un solo
-accento decisivo, usato dove conta.
+Il fondo è **light, davvero light**: crema caldo `#f7f4ef`, mai bianco
+clinico, mai dark per "stare al sicuro". Il testo è quasi-nero `#161616`,
+la stessa scelta del vecchio theme "white" che chiudeva il ciclo del
+sito originale.
 
-Da Apple eredita la **chiarezza gerarchica**: il visitatore non deve mai
-chiedersi cosa stia guardando. Titoli grandi e leggibili, paragrafi
-respirati, navigazione esplicita, nessun ornamento che competa col contenuto.
+L'accento principale è **viola elettrico** `#5b41d5`: una modernizzazione
+del `#6e6ec9` del vecchio theme finale. Citazioni puntuali di **mint**
+`#5be2d1`, **lime** `#b6ff9b` (come marker tipo evidenziatore) e
+**coral** `#ff5f3c` riportano i temi del vecchio sito senza tradirlo.
 
-Il sistema rifiuta esplicitamente:
-- il template-portfolio dev (Vercel/Linear-clone), nero+grigio+Inter+griglia card
-- l'editorial-magazine AI-default (Fraunces italic + mono labels tracked-spaced)
-- l'agenzia creativa italiana cool (Helvetica enorme, "we craft experiences", cursori custom)
-- ogni effetto "vintage anni '60" che lo farebbe sembrare un'imitazione di Pintori, non un erede
+Il sistema rifiuta:
+- ogni accento di "Editorial-typographic AI" (Fraunces italic + mono
+  labels tracked + nero o cream-su-nero)
+- il template-portfolio dev (Vercel/Linear-clone, Inter + grigio + card)
+- l'agenzia creativa italiana cool (Helvetica enorme, vuoto bianco,
+  cursori custom)
+- ogni residuo "vintage Olivetti" (numeri giganti color ruggine,
+  vocabolario "stanza/indice/archivio")
 
 **Key Characteristics:**
 
-- Fondo bruno tinto caldo, non nero. Tinta più che valore.
-- Tipografia: una display geometrica (Bricolage) + una sans neutra (Geist). Due famiglie, due ruoli.
-- Un solo "segno" caldo: il punto fermo `.` color ruggine alla fine dei titoli importanti. Mai più di uno per pagina.
-- Composizione su griglia 12-col, ma le asimmetrie sono **calme**, mai gridate.
-- Spazio bianco generoso. Densità misurata, non densità urlante.
-- Nessuna animazione che chieda attenzione. Le transizioni servono solo la lettura.
+- Fondo crema caldo, non bianco puro, non nero.
+- Tipografia: serif display (Playfair Display) + sans body (Instrument Sans).
+- Un viola pop carico identità; mint/lime/coral come dettagli rari.
+- Layout su grid 12-col con `max-w-[88rem]`, sezioni respirate.
+- Header sticky con nav esplicita: niente metafora "stanze".
+- Voce in prima persona ("Sono Giorgio, costruisco interfacce.").
 
 ## 2. Colors
 
-Palette stretta e calda. Cinque colori che fanno tutto il lavoro: due fondi,
-due testi, un accento, un segno. Nessun grigio puro, nessun bianco puro,
-nessun nero puro. Ogni neutro è leggermente virato verso il caldo dell'ambra.
+Palette light a tre strati: due fondi (crema + paper bianco), una scala
+neutra calda (ink → charcoal → ash → mist → rule), e quattro accenti
+pop, di cui uno solo costantemente acceso (viola).
 
 ### Primary
 
-- **Ambra tenue** (`#d4a574`): l'unico accento di colore. Usato per link
-  in hover, per piccoli stati attivi, per i sottotitoli di ruolo nelle
-  esperienze. Mai per ornamento.
+- **Viola elettrico** (`#5b41d5`): l'accento principale. Punti fermi dei
+  titoli, link, hover, focus ring, eyebrow numerati ("01 — Sezione").
+  È il "Giorgio color". Modernizzazione del `#6e6ec9` del vecchio sito.
 
-### Secondary
+### Secondary (citazioni cromatiche del vecchio sito)
 
-- **Ruggine** (`#c5421f`): non è un accento, è un *segno*. Compare in due
-  contesti soltanto: (1) il punto fermo dei titoli principali, (2) la
-  selezione del testo (`::selection`). Mai più di un'occorrenza visibile
-  per fold.
+- **Lime** (`#b6ff9b`): solo come marker evidenziatore (utility
+  `.marker`, gradient orizzontale dietro una parola). Mai testo, mai
+  bordo. Una citazione, non un colore di sistema.
+- **Mint** (`#5be2d1`): per una sola disciplina in `/movimento`
+  (Calisthenics). Un quarto colore di repertorio, non di routine.
+- **Coral** (`#ff5f3c`): per una sola disciplina in `/movimento`
+  (Motocross). Non sostituisce mai il viola come accent primario.
 
 ### Neutral
 
-- **Bruno notte** (`#14110d`): il fondo. Bruno tinto caldo, mai `#000`.
-  Lascia respirare la tipografia senza il rigore clinico di un nero puro.
-- **Bruno profondo** (`#1c1813`): fondo secondario per surface, per
-  superfici sovrapposte rarissime.
-- **Avorio caldo** (`#ece6dc`): il colore del testo. Letto contro il bruno
-  notte dà un contrasto da carta tipografica, non da schermo retina.
-- **Caolino** (`#8a8276`): i testi muted (date, dettagli, metadati). Né
-  grigio né beige: una via di mezzo che resta caldo.
-- **Bordo sottile** (`rgba(236, 222, 192, 0.08)`): contorni quasi invisibili.
-- **Riga divisoria** (`rgba(236, 222, 192, 0.18)`): righe orizzontali tra
-  sezioni e voci di lista.
+- **bg / crema** (`#f7f4ef`): fondo della pagina. Caldo, mai bianco
+  clinico. Mai `#fff`, mai `#fafafa` come fondo principale.
+- **paper / bianco** (`#ffffff`): superfici sovrapposte (card, footer,
+  stack tags). Solo dove il contrasto col fondo crema serve.
+- **ink** (`#161616`): testo. Citazione diretta del vecchio sito.
+- **charcoal** (`#3a3a3a`): paragrafi narrativi.
+- **ash** (`#6b6b66`): muted (date, dettagli, copyright).
+- **mist** (`#e8e3d9`): border quasi invisibili.
+- **rule** (`#cfc8b9`): divider visibili tra sezioni.
 
 ### Named Rules
 
-**La Regola del Segno Unico.** Il colore *ruggine* (`#c5421f`) è un segno,
-non un accento. Compare al massimo due volte per pagina (punto-titolo,
-selezione). Mai sui numeri di lista, mai sui metadati, mai per
-decorazione, mai per dare vita a un blocco che non ne aveva di suo. Se
-si nota un secondo elemento ruggine sullo schermo oltre al punto-titolo,
-è un errore di composizione.
+**La Regola del Viola.** Il viola `#5b41d5` è l'unico accento di sistema.
+Compare nei punti-titolo, nei link, negli eyebrow numerati, nel focus
+ring, nei bordi hover. Tutti gli altri colori pop (mint, lime, coral)
+sono **citazioni** del vecchio sito: ognuno compare al massimo in un
+contesto per pagina, mai due insieme nella stessa sezione.
 
-**La Regola del Bruno.** Il fondo è bruno tinto, non nero. Se si trova
-`#000` o `#0a0a0a` nel codice, è un errore. Il fondo deve avere un'anima
-calda anche quando non si nota.
+**La Regola della Crema.** Il fondo è `#f7f4ef`, non `#ffffff`. Il
+bianco puro è riservato alle superfici sovrapposte (card, tag, footer).
+Se in un componente ti senti tentato di usare bianco come fondo
+generale, è un errore: il calore della crema è parte del marchio.
 
 ## 3. Typography
 
-**Display Font:** Bricolage Grotesque Variable (con fallback Geist
-Variable, system-ui, sans-serif)
-**Body Font:** Geist Variable (con fallback system-ui, -apple-system,
-sans-serif)
-**Label/Mono Font:** non distinto — i numeri usano `font-feature-settings:
-"tnum"` e la utility `.numerals` invece di un mono dedicato.
+**Display Font:** Playfair Display (Georgia, serif)
+**Body Font:** Instrument Sans Variable (system-ui, sans-serif)
+**Mono Font:** non distinto — numeri tabulari via `font-feature-settings:
+"tnum"` su Instrument Sans.
 
-**Character:** Bricolage Grotesque ha un'anima geometrica con variazioni
-opticali fluide; suggerisce un sans-serif disegnato per essere oggetto, non
-solo testo. Geist al suo fianco fa il lavoro neutro, leggibilissimo, da
-manuale d'istruzioni di un oggetto FLOS.
+**Character:** Playfair Display è una citazione diretta del vecchio
+sito: porta personalità italiana, momenti di corsivo per stacchi
+("Sono Giorgio, *costruisco* interfacce"). Instrument Sans accanto è
+neutra, contemporanea, leggibilissima — la stessa scelta che fa
+impeccable.style. Insieme: serif display per il momento espressivo,
+sans per il contenuto serio.
 
 ### Hierarchy
 
-- **Display** (Bricolage, 300, `clamp(3rem, 8vw, 6.5rem)`, line-height 0.92–0.95, letter-spacing −0.025em): solo per il nome nella home e per i titoli H1 nelle stanze. Massimo un'occorrenza per pagina.
-- **Headline** (Bricolage, 300, `clamp(2rem, 5vw, 3rem)`, line-height 0.95, letter-spacing −0.02em): nomi azienda nelle esperienze, nomi discipline in movimento.
-- **Title** (Bricolage, 300, 1.5rem, line-height 1.15, letter-spacing −0.015em): titoli di sezione minori (es. "Strumenti").
-- **Body** (Geist, 400, 1rem, line-height 1.65, normal): paragrafi narrativi. Larghezza massima 50–62ch.
-- **Label** (Geist, 400, 0.75rem, line-height 1.2): tag dello stack tecnologico, dettagli numerici (date, frequenze).
+- **Display** (Playfair, 400, `clamp(3rem, 11vw, 9.5rem)`, line-height 0.95, letter-spacing −0.025em): solo per il titolo home e per gli H1 nelle stanze. Max un'occorrenza per pagina.
+- **Headline** (Playfair, 400, `clamp(2rem, 5vw, 3rem)`, line-height 1.02): nomi azienda nelle esperienze, nomi sezione in home.
+- **Title** (Playfair, 400, 2rem, line-height 1.15): titoli di sezione minori.
+- **Body** (Instrument Sans, 400, 1.125rem, line-height 1.65): paragrafi narrativi. Larghezza max 50–62ch.
+- **Label** (Instrument Sans, 500, 0.875rem): stack tags, dettagli numerici.
+- **Eyebrow** (Instrument Sans, 500, 0.875rem, color accent, numerali): marca numerata "01 — Sezione" che apre ogni sezione importante. Non in maiuscoletto tracked-spaced (anti-AI-scaffolding).
 
 ### Named Rules
 
-**La Regola del Display Unico.** `font-display` (Bricolage) compare al
-massimo per il titolo della pagina + i titoli H2 delle voci di lista. Non
-sui paragrafi, non sui label, non sui metadati. La sua rarità è il punto.
+**La Regola del Display Unico.** Playfair compare al massimo per il
+titolo della pagina e per gli H2 delle voci di lista. Mai sui paragrafi,
+mai sui label.
 
 **La Regola dei 60 Caratteri.** I paragrafi di testo non superano mai
-`max-width: 62ch`. Una colonna di lettura è una colonna di lettura, non un
-muro di testo a tutta larghezza.
+`max-width: 62ch`.
 
-**Mai italic come voce.** L'italico è proibito come scelta espressiva
-("Fraunces italic"-mode). Può essere usato solo se citato per ragione
-semantica (es. titoli di opere).
+**Italic come stacco, non come voce.** Il corsivo di Playfair è usato
+una volta per stacco espressivo (es. "*costruisco*", "*uso*"), non
+come grammatica del sito.
 
 ## 4. Elevation
 
-Il sistema è **piatto per scelta**. Nessun box-shadow, nessuna profondità
-simulata. La gerarchia è espressa attraverso scala tipografica, peso,
-colore e spazio bianco — mai attraverso ombre.
+Sistema quasi-piatto. Le card di sezione hanno un'**ombra appena
+percepibile** solo on-hover, di colore viola sfumato — un eco del
+"Giorgio color" che si attiva al passaggio. Niente shadow di default.
 
-L'unico effetto "di superficie" è il bordo sottile (`#ece6dc14`) che
-separa le voci di lista, e la riga divisoria (`#ece6dc2e`) che separa
-sezioni maggiori. Sono linee, non ombre.
+### Shadow Vocabulary
+
+- **card-lift-hover** (`box-shadow: 0 18px 48px -32px rgba(91,65,213,0.5)`):
+  ombra viola attenuata che compare on-hover sulle card sezioni (home)
+  insieme a `translate-y-[-2px]`. È l'unica ombra del sistema.
 
 ### Named Rules
 
-**La Regola del Piatto.** Nessun `box-shadow`. Nessun `backdrop-filter`.
-Nessuna "elevazione". Se serve separare due elementi, una linea da 1px
-fa il lavoro. Se non basta una linea, il problema è di gerarchia, non di
-profondità.
+**La Regola del Piatto.** Nessun box-shadow di default. L'unica ombra è
+on-hover delle card sezione, ed è viola — non grigia. La profondità è
+un'interazione, non uno stato.
 
 ## 5. Components
 
-### Buttons
+### Header (sticky)
 
-Il sito **non ha bottoni**. È un sito-archivio: la sua unica azione è
-*aprire un link*. Se in futuro servirà un bottone (form di contatto,
-download CV), si comporterà come un link sottolineato con padding
-generoso. Mai pillole, mai gradients, mai ombre, mai uppercase.
+- Sticky top con `backdrop-blur-md bg-bg/85` + `border-b border-mist`.
+- Logo: nome completo "Giorgio Raccone." in Playfair `text-[1.75rem]`
+  con punto viola. Hover: testo passa a viola.
+- Nav: 3 voci (Lavoro, Movimento, Contatti). Voce attiva color viola
+  con barra `h-[2px] bg-accent` sotto. Hover: viola.
 
-### Link (text)
+### Page Header
 
-- **Default:** colore `avorio-caldo`, nessuna sottolineatura.
-- **Hover:** colore `ambra-tenue`, transizione 500ms ease.
-- **Focus-visible:** outline 2px solid `ambra-tenue`, offset 4px, raggio 1px.
+- Eyebrow numerato (es. "01 — Percorso") in Instrument Sans `font-medium`
+  color viola, `mb-5`.
+- H1 Playfair Display `clamp(2.75rem, 8vw, 6rem)`, `max-w-[40ch]`,
+  punto viola finale.
+- Subtitle opzionale `text-lg md:text-xl text-charcoal max-w-[62ch]`.
 
-### Link (underlined, footer)
+### Card sezione (home)
 
-- **Default:** testo `avorio-caldo`, sottolineatura `riga-divisoria` 1px, offset 6px.
-- **Hover:** testo + sottolineatura passano a `ambra-tenue`.
+- Background `paper` bianco, border `mist`, `rounded-2xl`, padding
+  `p-7 md:p-9`.
+- Titolo Playfair `text-5xl md:text-6xl` con punto viola finale.
+- Hover: border passa a viola, `translate-y-[-0.5]` + ombra viola
+  sfumata, freccia → trasla `translate-x-1`.
 
-### Stack tags (tecnologie)
+### Stack tag (skill chip)
 
-Pillole quasi invisibili, raggio quasi nullo. Servono a essere scansionate
-dall'occhio del recruiter, non a urlare.
+- Background `paper`, border `mist`, `rounded-md`, padding
+  `0.25rem 0.625rem`, testo `text-sm text-ink`.
+- Hover: border + testo passano a viola. Statici non cliccabili.
 
-- **Style:** sfondo trasparente, testo `avorio-caldo` 80%, bordo
-  `bordo-sottile`, raggio 2px (`sm`), padding `0.25rem 0.625rem`, font
-  0.75rem.
-- **Stato:** statico, nessun hover. Le tag non sono cliccabili.
+### Card disciplina (/movimento)
 
-### List row (esperienze, discipline)
+- Background `paper`, border `mist`, `rounded-2xl`, padding `p-8 md:p-10`.
+- In testa: numero progressivo "01" muted a sinistra + frequenza
+  in label color uppercase tracked-light a destra (color = quella della
+  disciplina: viola / coral / mint).
+- Titolo Playfair `text-4xl md:text-5xl` con punto colorato della
+  disciplina.
+- Footer: dettaglio in `border-t border-mist` muted.
 
-La forma ricorrente del sito. Una riga di griglia a 12 colonne, separata
-dalla precedente da una riga divisoria sottile.
+### List row (/lavoro)
 
-- **Layout:** col 1–3 = "01" piccolo in muted + trattino sottile +
-  metadati (data, luogo / frequenza, dettaglio); col 4–12 = contenuto
-  (titolo Headline + ruolo in ambra + paragrafo body + stack tags).
-- **Numero progressivo:** `text-sm`, `numerals`, color `caolino`. È una
-  marca tipografica, non un segno grafico.
-- **Padding:** `3.5rem 0` mobile, `5rem 0` desktop.
-- **Separator:** `border-top` 1px `riga-divisoria`.
+- Riga grid 12-col, padding `py-14 md:py-20`, divisa da `border-rule`.
+- Col 1–3: numero progressivo viola piccolo + periodo (ink) + luogo (ash).
+- Col 4–12: titolo azienda Playfair + ruolo viola + summary in charcoal
+  + lista note con bullet `bg-accent/35` + stack tags.
 
-### Index nav (voci stanza in home)
+### Footer (#contatti)
 
-- **Layout:** griglia 12-col. Numero stanza (col 1) piccolo in muted +
-  nome stanza (col 2–4 Bricolage 4rem–6rem light) + nota (col 5–10 body
-  muted) + freccia (col 11).
-- **Hover:** il numero passa da `caolino` a `avorio-caldo`, il nome a
-  `ambra-tenue`, la freccia trasla `+2px` a destra. Transizione 500ms.
-  Nessun ruggine in hover (il ruggine è un segno, non un'interazione).
-
-### Page header
-
-- Top row: link "← indice" piccolo in alto a sinistra (testo muted,
-  hover ambra) + marca "Stanza NN / 02" piccola in alto a destra
-  (`numerals`, muted, `text-sm`).
-- Titolo H1 Bricolage 300 in `clamp(3rem, 9vw, 7.5rem)`, larghezza
-  contenuta a `max-w-[28ch]` per garantire respiro a destra. Punto
-  fermo ruggine come unico segno dominante.
-- Subtitle: paragrafo body in `text/85`, larghezza max 58ch, distanza
-  `mt-8 md:mt-10` dal titolo.
-- Niente numero stanza gigante: era un riflesso Pintori-vintage, non
-  compatibile con la chiarezza Apple della direzione attuale.
-
-### Footer
-
-- Invito breve in display Bricolage 2xl/3xl light: "Scrivimi, se serve."
-  Asciutto, non "Get in touch", non "Let's connect".
-- 4 link sottolineati: Email, GitHub, LinkedIn, CV.
-- A destra: città (Sarezzano · Milano) + copyright in muted.
+- Background `paper` bianco, `border-t border-mist`.
+- Titolo "Scrivimi, se serve." Playfair `text-4xl md:text-6xl` con
+  virgola+punto viola.
+- Paragrafo introduttivo charcoal.
+- 4 link sottolineati (Email, GitHub, LinkedIn, CV) — link esterni con
+  freccia ↗ piccola.
+- A destra: coordinate (Sarezzano · Milano · IT), copyright, link al
+  codice del sito.
 
 ## 6. Do's and Don'ts
 
 ### Do:
 
-- **Do** trattare il sito come un oggetto industriale italiano: ogni
-  proporzione, ogni rapporto, ogni spazio deve essere pensato. Niente
-  "abbastanza vicino".
-- **Do** usare il bruno notte `#14110d` come fondo. Mai `#000`, mai
-  `#0a0a0a`.
-- **Do** lasciare respirare. Spazio bianco (bruno?) generoso tra sezioni.
-  `hero` spacing `clamp(4rem, 10vw, 8rem)` tra blocchi maggiori.
-- **Do** preferire una griglia 12-col esplicita anche quando un flex
-  basterebbe. La proporzione si vede.
-- **Do** mantenere paragrafi di lettura ≤ 62ch.
-- **Do** allineare i numerali con `font-feature-settings: "tnum"` ogni
-  volta che compaiono in colonna.
+- **Do** usare crema `#f7f4ef` come fondo principale. Mai `#fff` puro
+  come fondo pagina.
+- **Do** usare viola `#5b41d5` come unico accento di sistema. Mint,
+  lime, coral sono citazioni del vecchio sito, non colori da sistema.
+- **Do** parlare in prima persona ("Sono Giorgio, costruisco interfacce").
+- **Do** mantenere `max-w-[62ch]` per i paragrafi di lettura.
+- **Do** aprire ogni sezione importante con un eyebrow numerato "01 —
+  Nome" in Instrument Sans viola, non in MAIUSCOLO TRACKED.
+- **Do** usare il corsivo di Playfair raramente, come momento espressivo
+  ("*costruisco*", "*uso*").
 - **Do** rispettare `prefers-reduced-motion`. Le transizioni sono un
-  servizio, non un'identità.
-- **Do** usare nomi descrittivi per i colori (`ambra-tenue`,
-  `bruno-notte`), mai `accent`, `primary`, `gray-700`.
+  servizio.
+- **Do** mantenere la nav esplicita in alto (Lavoro / Movimento /
+  Contatti). Niente "indice", niente "stanze".
 
 ### Don't:
 
-- **Don't** usare ombre. Mai. Né `box-shadow`, né `backdrop-filter`, né
-  glow. Il sistema è piatto.
-- **Don't** usare gradienti. Né su sfondi, né su testi
-  (`background-clip: text` è proibito per regola di impeccable). Una
-  tinta sola.
-- **Don't** usare il colore *ruggine* come accento decorativo. È un
-  segno: punto-titolo, numeri di stanza, selezione. Mai oltre.
-- **Don't** scrivere label in `MAIUSCOLO TRACKED-SPACED` ("ARCHIVIO ·
-  MMXXVI", "STANZA 01"). È AI scaffolding, non voce.
-- **Don't** usare italic come espediente espressivo (Fraunces-italic mode).
-  Anti-reference confermata da PRODUCT.md.
-- **Don't** usare em-dash (`—`) o doppio trattino (`--`). Solo virgole,
-  due punti, parentesi.
-- **Don't** usare side-stripe border (`border-left: 4px solid…`). Proibito.
-- **Don't** usare card identiche in griglia con icona + titolo + testo.
-  È il template AI per eccellenza.
+- **Don't** tornare al dark mode. Né nero, né bruno-notte, né "developer
+  cool". Il sito è light, è una scelta.
+- **Don't** usare Fraunces, Cormorant, Inter, IBM Plex (reflex-reject di
+  impeccable e training-data default). Playfair è l'eccezione perché è
+  citazione del vecchio sito.
+- **Don't** usare la metafora "stanza/indice/archivio". Era un riflesso
+  Olivetti-vintage, fuori direzione.
+- **Don't** mettere numeri progressivi giganti color secondary
+  (ruggine/coral/mint). I numeri sono piccoli, marca tipografica, color
+  viola solo per gli eyebrow.
+- **Don't** usare gradienti di sfondo o di testo (`background-clip:
+  text`). Una tinta sola.
+- **Don't** usare em-dash (`—`) come stacco. Solo virgole, due punti,
+  parentesi.
+- **Don't** usare card identiche in griglia con icona + heading +
+  testo. Le card delle discipline in /movimento sono accettabili perché
+  sono **tre**, finite, ognuna con colore diverso, e con contenuto
+  asimmetrico.
 - **Don't** scrivere "About me", "Let's connect", "Get in touch", "We
   craft experiences". Anti-references confermate da PRODUCT.md.
-- **Don't** usare cursori custom, scroll cinematici, glitch, scan lines,
-  monospace ovunque. Niente HUD, niente "cool agenzia italiana".
-- **Don't** confondere il riferimento Pintori/Olivetti con un'imitazione
-  vintage: il sito guarda al modernismo italiano *contemporaneo* (FLOS,
-  Kartell, Apple-clarity), non al 1962.
-- **Don't** centrare tutto. Una composizione asimmetrica calma comunica
-  più cura di uno stack centrato.
+- **Don't** usare cursori custom, scroll cinematici, glitch, scan lines.
+- **Don't** mescolare due accenti pop nello stesso fold (es. coral +
+  mint nella stessa sezione). Uno per volta, e il viola può sempre
+  esserci.
+- **Don't** dimenticare la continuità col vecchio sito: stessi colori
+  citazione, stesso font display (Playfair), stesso ragazzo. È un
+  aggiornamento, non un reboot.

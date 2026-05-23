@@ -8,20 +8,29 @@ const disciplines = [
     frequency: "Settimanale",
     note: "Il rituale che tiene insieme la settimana. Concentrazione, ritmo, lettura dell'avversario. Lo gioco da quando ho memoria.",
     detail: "Singolare, terra rossa quando possibile.",
+    color: "accent",
   },
   {
     name: "Motocross",
     frequency: "Stagionale",
     note: "Linea, terreno, equilibrio. Il contrario di una scrivania. Si impara più dal cadere che dal vincere.",
     detail: "Enduro su sterrato collinare, no agonismo.",
+    color: "coral",
   },
   {
     name: "Calisthenics",
     frequency: "Quotidiano",
     note: "Forza relativa, controllo, pazienza. Un allenamento minimale che richiede solo gravità e tempo.",
     detail: "Skill work, sospensioni, leve, progressioni.",
+    color: "mint",
   },
 ];
+
+const colorClass = {
+  accent: "text-accent",
+  coral: "text-coral",
+  mint: "text-mint",
+};
 ---
 
 <BaseLayout
@@ -29,34 +38,33 @@ const disciplines = [
   description="Tennis, motocross, calisthenics. Una pratica fisica disciplinata contro la sedentarietà del mestiere."
 >
   <PageHeader
-    number="02"
+    eyebrow="02 — Pratica"
     title="Movimento"
     subtitle="Tre discipline che tengono insieme la giornata. Il software è una pratica sedentaria, questo non lo è."
   />
 
-  <section class="px-6 md:px-16 pb-20 md:pb-28">
-    <ul>
+  <section class="max-w-[88rem] mx-auto px-6 md:px-10 pb-24 md:pb-32">
+    <ul class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 border-t border-rule pt-10 md:pt-14">
       {
         disciplines.map((d, i) => (
-          <li class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-6 py-14 md:py-20 border-t border-rule last:border-b">
-            <div class="col-span-12 md:col-span-3 lg:col-span-3">
-              <div class="numerals text-sm text-muted flex items-center gap-3">
-                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <span class="h-px flex-1 bg-rule md:max-w-[2.5rem]"></span>
-              </div>
-              <div class="mt-3 text-sm text-accent">{d.frequency}</div>
-              <div class="mt-1 text-sm text-muted max-w-[28ch]">
-                {d.detail}
-              </div>
+          <li class="bg-paper border border-mist rounded-2xl p-8 md:p-10 flex flex-col">
+            <div class="flex items-baseline justify-between mb-6">
+              <span class="numerals text-sm text-ash">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class={`text-xs uppercase tracking-[0.15em] font-medium ${colorClass[d.color as keyof typeof colorClass]}`}>
+                {d.frequency}
+              </span>
             </div>
-            <div class="col-span-12 md:col-span-9">
-              <h2 class="font-display text-3xl md:text-5xl font-light tracking-[-0.02em] leading-[0.95]">
-                {d.name}
-              </h2>
-              <p class="mt-6 max-w-[58ch] text-[15px] md:text-base leading-relaxed text-text/90">
-                {d.note}
-              </p>
-            </div>
+            <h2 class="font-display font-normal text-4xl md:text-5xl tracking-[-0.02em] leading-none">
+              {d.name}<span class={colorClass[d.color as keyof typeof colorClass]}>.</span>
+            </h2>
+            <p class="mt-6 text-base text-charcoal leading-relaxed flex-1">
+              {d.note}
+            </p>
+            <p class="mt-6 pt-6 border-t border-mist text-sm text-ash leading-relaxed">
+              {d.detail}
+            </p>
           </li>
         ))
       }

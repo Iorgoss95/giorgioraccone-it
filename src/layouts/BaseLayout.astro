@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
+import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
 interface Props {
@@ -9,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = "Giorgio Raccone",
-  description = "Archivio personale di Giorgio Raccone — frontend engineer.",
+  title = "Giorgio Raccone — Frontend engineer",
+  description = "Sito personale di Giorgio Raccone — frontend engineer specializzato in design system e prodotti React/Next.js.",
 } = Astro.props;
 ---
 
@@ -28,8 +29,9 @@ const {
     <title>{title}</title>
     <ClientRouter />
   </head>
-  <body class="font-sans bg-bg text-text">
-    <main class="min-h-[100dvh] flex flex-col">
+  <body class="font-sans bg-bg text-ink antialiased">
+    <Header />
+    <main class="min-h-[calc(100dvh-4rem)] flex flex-col">
       <slot />
       <Footer />
     </main>

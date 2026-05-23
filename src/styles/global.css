@@ -1,40 +1,46 @@
 @import "tailwindcss";
 
-@import "@fontsource-variable/geist/index.css";
-@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/400-italic.css";
 
 @theme {
-  /* Palette: archivio tipografico modernista italiano (Olivetti / Pintori).
-     Bruno-nero tinto caldo, avorio per il testo, ambra come segno,
-     ruggine Olivetti come secondario. Mai #000 o #fff. */
+  /* Light, moderna, italiana. Palette in continuità col vecchio sito
+     (theme "white" → viola + mint) ma modernizzata e calibrata per
+     leggibilità AA. */
 
-  --color-bg: #14110d; /* bruno notte */
-  --color-surface: #1c1813;
-  --color-border: rgba(236, 222, 192, 0.08);
-  --color-rule: rgba(236, 222, 192, 0.18);
-  --color-text: #ece6dc; /* avorio caldo */
-  --color-muted: #8a8276;
-  --color-accent: #d4a574; /* ambra */
-  --color-mark: #c5421f; /* ruggine Olivetti */
+  --color-bg: #f7f4ef; /* crema calda */
+  --color-paper: #ffffff; /* superfici sovrapposte */
+  --color-ink: #161616; /* testo principale (citazione vecchio sito) */
+  --color-charcoal: #3a3a3a;
+  --color-ash: #6b6b66; /* muted */
+  --color-mist: #e8e3d9; /* border */
+  --color-rule: #cfc8b9; /* divider visibile */
 
-  --font-sans: "Geist Variable", system-ui, -apple-system, sans-serif;
-  --font-display:
-    "Bricolage Grotesque Variable", "Geist Variable", system-ui, sans-serif;
+  /* Accenti pop, in continuità col vecchio sito theme "white" */
+  --color-accent: #5b41d5; /* viola elettrico — il "Giorgio color" */
+  --color-accent-hover: #4830b8;
+  --color-highlight: #b6ff9b; /* verde lime evidenziatore */
+  --color-mint: #5be2d1; /* mint, citazione vecchio sito */
+  --color-coral: #ff5f3c; /* coral, per piccoli stati caldi */
+
+  --font-sans:
+    "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html {
     background-color: var(--color-bg);
-    color: var(--color-text);
+    color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings:
-      "ss01",
-      "ss02",
-      "tnum" 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -45,8 +51,8 @@
   }
 
   ::selection {
-    background-color: var(--color-mark);
-    color: var(--color-text);
+    background-color: var(--color-highlight);
+    color: var(--color-ink);
   }
 
   a {
@@ -57,22 +63,22 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 4px;
-    border-radius: 1px;
+    border-radius: 2px;
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(236, 222, 192, 0.1);
-    border-radius: 4px;
+    background: var(--color-mist);
+    border-radius: 6px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(236, 222, 192, 0.2);
+    background: var(--color-rule);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -88,4 +94,16 @@
 @utility numerals {
   font-feature-settings: "tnum" 1, "lnum" 1;
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Evidenziatore lime tipo marker, usato di rado su parole chiave */
+@utility marker {
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    var(--color-highlight) 55%,
+    var(--color-highlight) 92%,
+    transparent 92%
+  );
+  padding: 0 0.1em;
 }

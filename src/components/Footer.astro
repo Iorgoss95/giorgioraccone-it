@@ -2,43 +2,65 @@
 const year = new Date().getFullYear();
 
 const links = [
-  { label: "Email", href: "mailto:giorgioraccone@gmail.com" },
-  { label: "GitHub", href: "https://github.com/Iorgoss95" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/giorgio-raccone/" },
-  { label: "CV", href: "/cv.pdf" },
+  { label: "Email", href: "mailto:giorgioraccone@gmail.com", external: false },
+  { label: "GitHub", href: "https://github.com/Iorgoss95", external: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/giorgio-raccone/", external: true },
+  { label: "CV", href: "/cv.pdf", external: false },
 ];
 ---
 
 <footer
-  class="mt-auto px-6 md:px-16 pt-20 md:pt-28 pb-12 border-t border-border"
+  id="contatti"
+  class="mt-auto border-t border-mist bg-paper"
 >
   <div
-    class="grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-8 items-end"
+    class="max-w-[88rem] mx-auto px-6 md:px-10 pt-20 md:pt-28 pb-12 grid grid-cols-12 gap-x-6 md:gap-x-10 gap-y-14"
   >
     <div class="col-span-12 md:col-span-7 lg:col-span-8">
-      <p class="font-display text-2xl md:text-3xl font-light tracking-[-0.015em] max-w-[24ch] leading-tight">
-        Scrivimi, se serve.
+      <p
+        class="font-display font-normal text-ink text-4xl md:text-6xl tracking-[-0.02em] leading-[1.02] max-w-[18ch]"
+      >
+        Scrivimi<span class="text-accent">,</span> se serve<span class="text-accent">.</span>
       </p>
-      <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+      <p class="mt-6 max-w-[44ch] text-charcoal text-base md:text-lg leading-relaxed">
+        Niente form, niente "Let's connect". I canali sono questi quattro.
+        Rispondo quando posso, di solito presto.
+      </p>
+      <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-4">
         {
           links.map((link) => (
             <li>
               <a
                 href={link.href}
-                class="text-text hover:text-accent transition-colors duration-300 underline decoration-rule decoration-1 underline-offset-[6px] hover:decoration-accent"
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                class="inline-flex items-baseline gap-2 text-base md:text-lg text-ink hover:text-accent transition-colors duration-300 group"
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
               >
-                {link.label}
+                <span class="underline decoration-mist decoration-1 underline-offset-[6px] group-hover:decoration-accent transition-colors">
+                  {link.label}
+                </span>
+                {link.external && (
+                  <span class="text-xs text-ash group-hover:text-accent transition-colors" aria-hidden="true">↗</span>
+                )}
               </a>
             </li>
           ))
         }
       </ul>
     </div>
-    <div class="col-span-12 md:col-span-5 lg:col-span-4 text-sm text-muted md:text-right numerals">
-      <div>Sarezzano · Milano</div>
-      <div class="mt-1">© {year} Giorgio Raccone</div>
+    <div class="col-span-12 md:col-span-5 lg:col-span-4 text-sm text-ash md:text-right space-y-1 numerals">
+      <div>Sarezzano · Milano · IT</div>
+      <div>© {year} Giorgio Raccone</div>
+      <div class="pt-4">
+        <a
+          href="https://github.com/Iorgoss95/giorgioraccone-it"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-accent transition-colors"
+        >
+          Codice del sito ↗
+        </a>
+      </div>
     </div>
   </div>
 </footer>
